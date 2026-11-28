@@ -8,7 +8,7 @@ A World of Warcraft: Forever addon with best in slot gear and talent builds for 
 ![Where it drops](assets/screenshots/where-it-drops.png)
 ![Talents](assets/screenshots/talents.png)
 ![Wishlist](assets/screenshots/wishlist.png)
-![Tier 1 and source filter](assets/screenshots/tier1.png)
+![Source filter](assets/screenshots/source-filter.png)
 
 ## Features
 
