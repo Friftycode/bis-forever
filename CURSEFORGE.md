@@ -57,4 +57,6 @@ Install **Questie** to see the 3D model and exact spot of each NPC. Without it, 
 
 Gear and talent data comes from public WoW Forever guides. Raid loot is added when it is known.
 
-Found a bug or want a feature? Open an issue on GitHub.
+The screenshots are previews rendered from the addon's data.
+
+Found a bug or want a feature? Open an issue on [GitHub](https://github.com/Friftycode/bis-forever/issues).
