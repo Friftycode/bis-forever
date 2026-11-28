@@ -1,0 +1,49 @@
+## Interface: 16001
+## Title: BiS Forever
+## Notes: Best in slot gear and talents for every class and spec in WoW Forever, with where gear drops, a wishlist, stats, enchants and consumables. /bis
+## Author: Friftycode
+## Version: 2026.11.29
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+## SavedVariables: ForeverBiSDB
+## SavedVariablesPerCharacter: ForeverBiSCharDB
+## OptionalDeps: QuestieDB, Questie, TomTom
+## X-License: MIT
+## X-Website: https://github.com/Friftycode/bis-forever
+
+embeds.xml
+
+Locales\enUS.lua
+
+Core\Constants.lua
+Core\Util.lua
+Core\Events.lua
+Core\Database.lua
+
+Data\Items.lua
+Data\Classes.lua
+Data\Talents.lua
+Data\Phases.lua
+
+Model\Gear.lua
+Model\Wishlist.lua
+Model\Sources.lua
+Model\Talents.lua
+
+UI\Widgets.lua
+UI\ItemMenu.lua
+UI\List.lua
+UI\SourceView.lua
+UI\TalentTree.lua
+UI\Pages.lua
+UI\Pages\Gear.lua
+UI\Pages\Wishlist.lua
+UI\Pages\Talents.lua
+UI\Pages\Stats.lua
+UI\Pages\Enchants.lua
+UI\Pages\Consumables.lua
+UI\Pages\About.lua
+UI\MainFrame.lua
+UI\Minimap.lua
+UI\Tooltip.lua
+
+Core\Init.lua

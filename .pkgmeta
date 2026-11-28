@@ -1,0 +1,18 @@
+package-as: ForeverBiS
+
+enable-nolib-creation: no
+
+move-folders:
+  ForeverBiS/ForeverBiS: ForeverBiS
+
+ignore:
+  - .github
+  - test
+  - assets
+  - README.md
+  - CURSEFORGE.md
+  - .gitattributes
+  - .pkgmeta
+
+optional-dependencies:
+  - questie
