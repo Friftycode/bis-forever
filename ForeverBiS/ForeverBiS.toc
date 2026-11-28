@@ -9,6 +9,7 @@
 ## OptionalDeps: QuestieDB, Questie, TomTom
 ## X-License: MIT
 ## X-Website: https://github.com/Friftycode/bis-forever
+## X-Curse-Project-ID: 1838645
 
 embeds.xml
 

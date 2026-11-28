@@ -155,7 +155,7 @@ C.WINDOW = { width = 880, height = 704, listTop = 162, listBottom = 46, dollWidt
 C.CHAT_PREFIX = "|cff9482c9BiS Forever|r: "
 
 C.LINKS = {
-	curseforge = "https://www.curseforge.com/wow/addons/bis-forever",
+	curseforge = "https://www.curseforge.com/wow/addons/bis-forever-gear-guide",
 	github = "https://github.com/Friftycode/bis-forever",
 	issues = "https://github.com/Friftycode/bis-forever/issues",
 }
