@@ -240,7 +240,7 @@ local function BuildDoll()
 	legend:SetPoint("BOTTOMLEFT", 10, 8)
 	legend:SetJustifyH("LEFT")
 	legend:SetSpacing(2)
-	legend:SetText(L.LEGEND:format(U.Color(COLOR.bis, "B"), U.Color(COLOR.real, "R"), U.Color(COLOR.alt, "O"), U.Color(COLOR.bad, "!"), U.Icon(C.TEX.CHECK, 11)))
+	legend:SetText(L.LEGEND:format(U.Color(C.WORN.BiS, "B"), U.Color(C.WORN.Realistic, "R"), U.Color(C.WORN.Alt, "O"), U.Color(C.WORN.upgrade, "!"), U.Icon(C.TEX.CHECK, 11)))
 end
 
 local function BuildEmptyState()
@@ -373,7 +373,7 @@ local function UpdateHeader(ctx)
 end
 
 local DOLL_MARKS = {
-	BiS = { "B", COLOR.bis }, Realistic = { "R", COLOR.real }, Alt = { "O", COLOR.alt }, skip = { "", COLOR.line },
+	BiS = { "B", C.WORN.BiS }, Realistic = { "R", C.WORN.Realistic }, Alt = { "O", C.WORN.Alt }, skip = { "", C.WORN.skip },
 }
 
 local function UpdateDoll(spec, equipped)
@@ -382,7 +382,7 @@ local function UpdateDoll(spec, equipped)
 		button.icon:SetTexture(id and U.ItemIcon(id) or button.emptyTexture)
 		button.icon:SetDesaturated(not id)
 		button.status = Gear.SlotStatus(spec, button.inv)
-		local mark = DOLL_MARKS[button.status] or { "!", COLOR.bad }
+		local mark = DOLL_MARKS[button.status] or { "!", C.WORN.upgrade }
 		W.Flat(button, { 0, 0, 0, 0 }, mark[2], 2)
 		button.mark:SetText(mark[1])
 		button.mark:SetTextColor(mark[2][1], mark[2][2], mark[2][3])

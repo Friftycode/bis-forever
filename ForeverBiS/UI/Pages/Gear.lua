@@ -4,11 +4,11 @@ local List, Gear = ns.List, ns.Gear
 local COLOR = C.COLOR
 
 local STATUS = {
-	BiS = U.Color(COLOR.bis, L.TAG_BIS),
-	Realistic = U.Color(COLOR.real, L.TAG_REALISTIC),
-	Alt = U.Color(COLOR.alt, L.TAG_OPTION),
-	upgrade = U.Color(COLOR.bad, L.STATUS_UPGRADE),
-	empty = U.Color(COLOR.bad, L.STATUS_EMPTY),
+	BiS = U.Color(C.WORN.BiS, L.TAG_BIS),
+	Realistic = U.Color(C.WORN.Realistic, L.TAG_REALISTIC),
+	Alt = U.Color(C.WORN.Alt, L.TAG_OPTION),
+	upgrade = U.Color(C.WORN.upgrade, L.STATUS_UPGRADE),
+	empty = U.Color(C.WORN.empty, L.STATUS_EMPTY),
 	skip = U.Color(COLOR.muted, L.STATUS_SKIP),
 }
 ns.GearStatusText = STATUS

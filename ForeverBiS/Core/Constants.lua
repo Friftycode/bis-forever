@@ -54,6 +54,16 @@ C.TAGS = {
 	Second = { COLOR.alt, L.TAG_SECOND },
 }
 
+-- How good the worn item is: green is done, red needs an upgrade.
+C.WORN = {
+	BiS = { 0.20, 0.90, 0.30 },
+	Realistic = { 0.30, 0.62, 1 },
+	Alt = { 0.75, 0.73, 0.80 },
+	upgrade = { 0.90, 0.18, 0.18 },
+	empty = { 0.90, 0.18, 0.18 },
+	skip = COLOR.line,
+}
+
 C.OWN = {
 	equipped = { L.EQUIPPED, COLOR.real, L.OWN_EQUIPPED },
 	bags = { L.IN_BAGS, COLOR.gold, L.OWN_BAGS },
