@@ -377,16 +377,7 @@ end
 
 -- Owned items keep a full colour icon with a check, missing ones are greyed out.
 local function SetOwned(row, own)
-	local style = own ~= "missing" and C.OWN[own or ""]
-	row.check:SetShown(style and true or false)
-	if style then
-		row.check:SetDesaturated(own ~= "equipped")
-		if own == "equipped" then
-			row.check:SetVertexColor(1, 1, 1)
-		else
-			row.check:SetVertexColor(style[2][1], style[2][2], style[2][3])
-		end
-	end
+	row.check:SetShown(C.OWN[own or ""] ~= nil and own ~= "missing")
 	local missing = own == "missing"
 	row.icon:SetDesaturated(missing)
 	row.icon:SetAlpha(missing and 0.55 or 1)

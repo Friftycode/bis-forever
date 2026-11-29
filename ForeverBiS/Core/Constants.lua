@@ -54,11 +54,11 @@ C.TAGS = {
 	Second = { COLOR.alt, L.TAG_SECOND },
 }
 
--- How good the worn item is: green is done, red needs an upgrade.
+-- How good the worn item is: green is on the list, yellow is a stopgap, red needs an upgrade.
 C.WORN = {
 	BiS = { 0.20, 0.90, 0.30 },
-	Realistic = { 0.30, 0.62, 1 },
-	Alt = { 0.75, 0.73, 0.80 },
+	Realistic = { 0.20, 0.90, 0.30 },
+	Alt = { 0.95, 0.80, 0.20 },
 	upgrade = { 0.90, 0.18, 0.18 },
 	empty = { 0.90, 0.18, 0.18 },
 	skip = COLOR.line,

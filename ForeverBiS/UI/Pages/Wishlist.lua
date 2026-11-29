@@ -2,7 +2,7 @@ local _, ns = ...
 local C, L, U = ns.C, ns.L, ns.U
 local List, Gear, Wishlist = ns.List, ns.Gear, ns.Wishlist
 local COLOR = C.COLOR
-
+local NOT_YET = { L.NOT_YET, COLOR.bis }
 
 local SLOT_RANK = {}
 for i, slot in ipairs(C.SLOT_ORDER) do SLOT_RANK[slot] = i end
@@ -39,7 +39,7 @@ local function Render(ctx)
 		List.Header(slot)
 		for _, entry in ipairs(groups[slot]) do
 			local state = Wishlist.State(entry.id, ctx.equipped)
-			List.Entry(entry, "item", { own = state, state = state == "missing" and { L.NOT_YET, COLOR.bis } or nil })
+			List.Entry(entry, "item", { own = state, state = state == "missing" and NOT_YET or nil })
 			shown = shown + 1
 		end
 		List.Gap(4)

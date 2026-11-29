@@ -228,7 +228,6 @@ local function BuildDoll()
 		button.check:SetSize(18, 18)
 		button.check:SetPoint("TOPLEFT", -5, 5)
 		button.check:SetTexture(C.TEX.CHECK)
-		button.check:SetDesaturated(true)
 		button.check:Hide()
 		button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 		button:SetScript("OnEnter", DollTooltip)
@@ -388,10 +387,6 @@ local function UpdateDoll(spec, equipped)
 		button.mark:SetTextColor(mark[2][1], mark[2][2], mark[2][3])
 		button.better, button.betterWhere = Gear.BetterOwned(spec, button.inv, equipped)
 		button.check:SetShown(button.better ~= nil)
-		if button.better then
-			local c = C.OWN[button.betterWhere][2]
-			button.check:SetVertexColor(c[1], c[2], c[3])
-		end
 	end
 end
 

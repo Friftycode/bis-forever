@@ -91,19 +91,40 @@ function Gear.ScanBank()
 	ns.char.bank = bank
 end
 
+local function OwnedCandidates(group, equipped)
+	local list = {}
+	for _, entry in ipairs(group.items) do
+		local rank = RANK[entry.tag]
+		if rank and U.FactionOK(entry) and not equipped[entry.id] then
+			local where = Gear.Owned(entry.id, equipped)
+			if where then list[#list + 1] = { entry = entry, rank = rank, where = where } end
+		end
+	end
+	table.sort(list, function(a, b) return a.rank < b.rank end)
+	return list
+end
+
+-- Rings and trinkets share one list, so each owned item is offered to one slot only, worst slot first.
 function Gear.BetterOwned(spec, inv, equipped)
 	local group = Gear.GroupForInv(spec, inv)
 	if not group then return nil end
-	local current = RANK[Gear.SlotStatus(spec, inv)] or 9
-	local best, bestRank, where
-	for _, entry in ipairs(group.items) do
-		local rank = RANK[entry.tag]
-		if rank and rank < current and (not bestRank or rank < bestRank) and U.FactionOK(entry) and not equipped[entry.id] then
-			local own = Gear.Owned(entry.id, equipped)
-			if own then best, bestRank, where = entry, rank, own end
+	local slots = {}
+	for _, slot in ipairs(group.inv) do
+		local status = Gear.SlotStatus(spec, slot)
+		if status ~= "skip" then slots[#slots + 1] = { inv = slot, rank = RANK[status] or 9 } end
+	end
+	table.sort(slots, function(a, b)
+		if a.rank ~= b.rank then return a.rank > b.rank end
+		return a.inv < b.inv
+	end)
+	local candidates = OwnedCandidates(group, equipped)
+	for i, slot in ipairs(slots) do
+		if slot.inv == inv then
+			local pick = candidates[i]
+			if pick and pick.rank < slot.rank then return pick.entry, pick.where end
+			return nil
 		end
 	end
-	return best, where
 end
 
 ns.Events.On("BANKFRAME_OPENED", function() bankOpen = true; Gear.ScanBank() end)
