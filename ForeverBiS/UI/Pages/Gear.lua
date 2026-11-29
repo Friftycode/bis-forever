@@ -152,7 +152,7 @@ local function RenderPreRaid(ctx)
 			List.Header(group.slot, L.YOU_WEAR:format(WornText(group.inv)) .. "   " .. (STATUS[status] or ""))
 			if group.hint then List.Text(group.hint, COLOR.muted) end
 			for _, entry in ipairs(items) do
-				List.Entry(entry, "item", { equipped = ctx.equipped[entry.id] })
+				List.Entry(entry, "item", { own = Gear.Owned(entry.id, ctx.equipped) or "missing" })
 				shown = shown + 1
 			end
 			List.Gap(4)
@@ -173,7 +173,7 @@ local function RenderTier(ctx, phase)
 		for _, entry in ipairs(section.items) do
 			local visible = Gear.Matches(entry, ctx.query) and Gear.SourceMatches(entry, ctx.char.sourceFilter)
 			if visible and not (ctx.char.hideOwned and ctx.equipped[entry.id]) then
-				List.Entry(entry, "item", { equipped = ctx.equipped[entry.id] })
+				List.Entry(entry, "item", { own = Gear.Owned(entry.id, ctx.equipped) or "missing" })
 				shown = shown + 1
 			end
 		end

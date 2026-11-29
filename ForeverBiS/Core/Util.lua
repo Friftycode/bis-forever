@@ -119,6 +119,10 @@ function U.QualityRGB(id)
 	return 1, 1, 1
 end
 
+function U.BankCount(id)
+	return math.max(0, (U.SafeNumber(GetItemCount, id, true) or 0) - U.ItemCount(id))
+end
+
 function U.Equipped(slot)
 	return GetInventoryItemID("player", slot)
 end

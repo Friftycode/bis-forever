@@ -11,6 +11,7 @@ C.TEX = {
 	QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark",
 	CLASSES = "Interface\\Glues\\CharacterCreate\\UI-CharacterCreate-Classes",
 	ICON_BORDER = "Interface\\Common\\WhiteIconFrame",
+	CHECK = "Interface\\RaidFrame\\ReadyCheck-Ready",
 	MINIMAP_ICON = "Interface\\Icons\\INV_Misc_Book_09",
 	MAP_PIN = "Interface\\Minimap\\Tracking\\None",
 	LINK = "Interface\\Icons\\INV_Misc_Note_01",
@@ -51,6 +52,13 @@ C.TAGS = {
 	Onyxia = { COLOR.epic, L.TAG_ONYXIA },
 	Best = { COLOR.bis, L.TAG_BEST },
 	Second = { COLOR.alt, L.TAG_SECOND },
+}
+
+C.OWN = {
+	equipped = { L.EQUIPPED, COLOR.real, L.OWN_EQUIPPED },
+	bags = { L.IN_BAGS, COLOR.gold, L.OWN_BAGS },
+	bank = { L.IN_BANK, COLOR.info, L.OWN_BANK },
+	missing = { L.NOT_YET, COLOR.faint, L.OWN_MISSING },
 }
 
 C.SOURCE_ICONS = {

@@ -5,6 +5,9 @@ local Gear = {}
 ns.Gear = Gear
 
 local RANKED = { BiS = true, Realistic = true, Alt = true }
+local RANK = { BiS = 1, Realistic = 2, Alt = 3 }
+local itemIds
+local bankOpen = false
 
 function Gear.Spec()
 	return ns.Data.spec[ns.char.spec]
@@ -50,6 +53,63 @@ function Gear.Progress(spec)
 	counts.good = counts.BiS + counts.Realistic
 	return counts
 end
+
+function Gear.Owned(id, equipped)
+	if not id then return nil end
+	if equipped and equipped[id] then return "equipped" end
+	if U.ItemCount(id) > 0 then return "bags" end
+	if U.BankCount(id) > 0 or (ns.char and ns.char.bank and ns.char.bank[id]) then return "bank" end
+end
+
+local function CollectIds(node, ids, seen)
+	if type(node) ~= "table" or seen[node] then return end
+	seen[node] = true
+	if type(node.id) == "number" and (node.kind == nil or node.kind == "item") and (node.tag or node.src) then
+		ids[node.id] = true
+	end
+	for _, child in pairs(node) do CollectIds(child, ids, seen) end
+end
+
+function Gear.ItemIds()
+	if not itemIds then
+		itemIds = {}
+		CollectIds(ns.Data, itemIds, {})
+	end
+	return itemIds
+end
+
+-- The bank can only be read while it is open, so remember what was there.
+function Gear.ScanBank()
+	if not (bankOpen and ns.char) then return end
+	local bank = {}
+	for id in pairs(Gear.ItemIds()) do
+		if U.BankCount(id) > 0 then bank[id] = true end
+	end
+	for id in pairs(ns.char.wishlist or {}) do
+		if U.BankCount(id) > 0 then bank[id] = true end
+	end
+	ns.char.bank = bank
+end
+
+function Gear.BetterOwned(spec, inv, equipped)
+	local group = Gear.GroupForInv(spec, inv)
+	if not group then return nil end
+	local current = RANK[Gear.SlotStatus(spec, inv)] or 9
+	local best, bestRank, where
+	for _, entry in ipairs(group.items) do
+		local rank = RANK[entry.tag]
+		if rank and rank < current and (not bestRank or rank < bestRank) and U.FactionOK(entry) and not equipped[entry.id] then
+			local own = Gear.Owned(entry.id, equipped)
+			if own then best, bestRank, where = entry, rank, own end
+		end
+	end
+	return best, where
+end
+
+ns.Events.On("BANKFRAME_OPENED", function() bankOpen = true; Gear.ScanBank() end)
+ns.Events.On("BANKFRAME_CLOSED", function() Gear.ScanBank(); bankOpen = false end)
+ns.Events.On("PLAYERBANKSLOTS_CHANGED", Gear.ScanBank)
+ns.Events.On("BAG_UPDATE_DELAYED", Gear.ScanBank)
 
 function Gear.Matches(entry, query)
 	if not query or query == "" then return true end

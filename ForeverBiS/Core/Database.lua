@@ -14,6 +14,7 @@ local CHARACTER_DEFAULTS = {
 	showAlt = false,
 	hideOwned = false,
 	wishlist = {},
+	bank = {},
 	talentKind = {},
 	talentVariant = {},
 }

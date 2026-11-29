@@ -2,7 +2,7 @@ local _, ns = ...
 local C, L, U, W = ns.C, ns.L, ns.U, ns.Widgets
 local List, Gear, Pages, Events = ns.List, ns.Gear, ns.Pages, ns.Events
 local COLOR, WINDOW = C.COLOR, C.WINDOW
-local DOLL_SLOT = { size = 38, gap = 4, columnGap = 10, top = 8 }
+local DOLL_SLOT = { size = 38, gap = 3, columnGap = 10, top = 8 }
 
 local Main = {}
 ns.Main = Main
@@ -185,6 +185,11 @@ local function DollTooltip(button)
 	end
 	GameTooltip:AddLine(" ")
 	GameTooltip:AddLine(ns.GearStatusText[button.status or "empty"] or "")
+	if button.better then
+		local own = C.OWN[button.betterWhere]
+		local name = U.ItemName(button.better.id, button.better.name)
+		GameTooltip:AddLine(U.Icon(C.TEX.CHECK, 12) .. " " .. L.OWNED_BETTER:format(name, own[1]:lower()), own[2][1], own[2][2], own[2][3], true)
+	end
 	GameTooltip:AddLine(L.JUMP_TO_SLOT, 0.5, 0.5, 0.5)
 	GameTooltip:Show()
 end
@@ -219,6 +224,12 @@ local function BuildDoll()
 		button.icon:SetPoint("BOTTOMRIGHT", -2, 2)
 		button.mark = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 		button.mark:SetPoint("BOTTOMRIGHT", -3, 3)
+		button.check = button:CreateTexture(nil, "OVERLAY", nil, 2)
+		button.check:SetSize(18, 18)
+		button.check:SetPoint("TOPLEFT", -5, 5)
+		button.check:SetTexture(C.TEX.CHECK)
+		button.check:SetDesaturated(true)
+		button.check:Hide()
 		button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 		button:SetScript("OnEnter", DollTooltip)
 		button:SetScript("OnLeave", GameTooltip_Hide)
@@ -228,8 +239,8 @@ local function BuildDoll()
 	local legend = doll:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	legend:SetPoint("BOTTOMLEFT", 10, 8)
 	legend:SetJustifyH("LEFT")
-	legend:SetSpacing(3)
-	legend:SetText(L.LEGEND:format(U.Color(COLOR.bis, "B"), U.Color(COLOR.real, "R"), U.Color(COLOR.alt, "O"), U.Color(COLOR.bad, "!")))
+	legend:SetSpacing(2)
+	legend:SetText(L.LEGEND:format(U.Color(COLOR.bis, "B"), U.Color(COLOR.real, "R"), U.Color(COLOR.alt, "O"), U.Color(COLOR.bad, "!"), U.Icon(C.TEX.CHECK, 11)))
 end
 
 local function BuildEmptyState()
@@ -365,7 +376,7 @@ local DOLL_MARKS = {
 	BiS = { "B", COLOR.bis }, Realistic = { "R", COLOR.real }, Alt = { "O", COLOR.alt }, skip = { "", COLOR.line },
 }
 
-local function UpdateDoll(spec)
+local function UpdateDoll(spec, equipped)
 	for _, button in ipairs(dollButtons) do
 		local id = U.Equipped(button.inv)
 		button.icon:SetTexture(id and U.ItemIcon(id) or button.emptyTexture)
@@ -375,6 +386,12 @@ local function UpdateDoll(spec)
 		W.Flat(button, { 0, 0, 0, 0 }, mark[2], 2)
 		button.mark:SetText(mark[1])
 		button.mark:SetTextColor(mark[2][1], mark[2][2], mark[2][3])
+		button.better, button.betterWhere = Gear.BetterOwned(spec, button.inv, equipped)
+		button.check:SetShown(button.better ~= nil)
+		if button.better then
+			local c = C.OWN[button.betterWhere][2]
+			button.check:SetVertexColor(c[1], c[2], c[3])
+		end
 	end
 end
 
@@ -425,7 +442,7 @@ function Main.Refresh()
 	child:SetHeight(List.Finish())
 	ShowEmptyResult(page, shown or 0, isEmpty, ctx)
 	UpdateHeader(ctx)
-	UpdateDoll(ctx.spec)
+	UpdateDoll(ctx.spec, ctx.equipped)
 	UpdateTabs(ctx)
 	UpdateFooter()
 end
@@ -483,6 +500,8 @@ local function Build()
 	Events.On("GET_ITEM_INFO_RECEIVED", Main.QueueRefresh)
 	Events.On("PLAYER_EQUIPMENT_CHANGED", Main.QueueRefresh)
 	Events.On("BAG_UPDATE_DELAYED", Main.QueueRefresh)
+	Events.On("PLAYERBANKSLOTS_CHANGED", Main.QueueRefresh)
+	Events.On("BANKFRAME_CLOSED", Main.QueueRefresh)
 	Events.On("CHARACTER_POINTS_CHANGED", Main.QueueRefresh)
 	Events.On("PLAYER_TALENT_UPDATE", Main.QueueRefresh)
 	Events.On("TRAIT_CONFIG_UPDATED", Main.QueueRefresh)

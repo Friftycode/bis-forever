@@ -32,6 +32,8 @@ local function RowTooltip(row)
 	if entry.value then
 		GameTooltip:AddLine(entry.value, COLOR.info[1], COLOR.info[2], COLOR.info[3], true)
 	end
+	local own = C.OWN[row.own or ""]
+	if own then GameTooltip:AddLine(U.Icon(C.TEX.CHECK, 12) .. " " .. own[3], own[2][1], own[2][2], own[2][3]) end
 	if row.kind == "item" then
 		local hint = (ns.SourceView.CanOpen(entry.src) and L.ROW_HINT_DROP or "") .. L.ROW_HINT
 		GameTooltip:AddLine(hint, 0.5, 0.5, 0.5, true)
@@ -97,6 +99,10 @@ local function NewItemRow()
 	row.border = row:CreateTexture(nil, "OVERLAY")
 	row.border:SetTexture(C.TEX.ICON_BORDER)
 	row.border:SetAllPoints(row.icon)
+	row.check = row:CreateTexture(nil, "OVERLAY", nil, 2)
+	row.check:SetSize(18, 18)
+	row.check:SetPoint("BOTTOMRIGHT", row.icon, "BOTTOMRIGHT", 6, -6)
+	row.check:SetTexture(C.TEX.CHECK)
 	row.map = CreateMapButton(row)
 	row.badge = W.Pill(row, 22, BADGE_WIDTH)
 
@@ -295,7 +301,8 @@ end
 
 local function BadgeFor(entry, opts)
 	if opts.state then return opts.state[1], opts.state[2] end
-	if opts.equipped then return L.EQUIPPED, COLOR.real end
+	local own = C.OWN[opts.own or ""]
+	if own and opts.own ~= "missing" then return own[1], own[2] end
 	local tag = C.TAGS[opts.tag or entry.tag or ""]
 	if tag then return tag[2], tag[1] end
 end
@@ -368,6 +375,24 @@ local function SetName(row, entry, kind)
 	return r, g, b
 end
 
+-- Owned items keep a full colour icon with a check, missing ones are greyed out.
+local function SetOwned(row, own)
+	local style = own ~= "missing" and C.OWN[own or ""]
+	row.check:SetShown(style and true or false)
+	if style then
+		row.check:SetDesaturated(own ~= "equipped")
+		if own == "equipped" then
+			row.check:SetVertexColor(1, 1, 1)
+		else
+			row.check:SetVertexColor(style[2][1], style[2][2], style[2][3])
+		end
+	end
+	local missing = own == "missing"
+	row.icon:SetDesaturated(missing)
+	row.icon:SetAlpha(missing and 0.55 or 1)
+	row.border:SetAlpha(missing and 0.45 or 1)
+end
+
 function List.Entry(entry, kind, opts)
 	opts = opts or {}
 	local row = Acquire("item")
@@ -375,6 +400,8 @@ function List.Entry(entry, kind, opts)
 	row.entry, row.kind, row.onClick = entry, kind, opts.onClick
 	SetIcon(row, entry, kind)
 	local r, g, b = SetName(row, entry, kind)
+	row.own = kind == "item" and opts.own or nil
+	SetOwned(row, row.own)
 	row.viewEntry = { id = entry.id, name = entry.name, displayName = row.name:GetText(), src = entry.src, r = r, g = g, b = b }
 
 	local hasStar = kind == "item" and entry.id and not opts.noStar

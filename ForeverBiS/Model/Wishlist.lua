@@ -72,7 +72,5 @@ function Wishlist.Undo()
 end
 
 function Wishlist.State(id, equipped)
-	if equipped[id] then return "equipped" end
-	if U.ItemCount(id) > 0 then return "bags" end
-	return "missing"
+	return ns.Gear.Owned(id, equipped) or "missing"
 end
