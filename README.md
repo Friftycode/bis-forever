@@ -13,7 +13,7 @@ A World of Warcraft: Forever addon with best in slot gear and talent builds for 
 ## Features
 
 **Gear**
-- Pre-raid and Tier 1 lists for all 9 classes and their specs. New raid tiers are one entry in `Data/Phases.lua`.
+- Pre-raid and Tier 1 lists for all 9 classes and their specs, plus the hybrid builds Shockadin, Holy-Prot, Ret-Prot, Fury-Prot, Smite, Elehance and Frostfire. New raid tiers are one entry in `Data/Phases.lua`.
 - Every slot shows the best item, a realistic pick and good alternatives, with faction-only items filtered out.
 - Gear slots that mark each equipped item as BiS, realistic or upgrade.
 - Where it drops: a 3D model of the NPC and a map with the location, plus a waypoint (Blizzard waypoint and TomTom).

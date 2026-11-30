@@ -683,6 +683,206 @@ local WARRIOR_PROT = {
 local TANK_CAPS = { "Defense 440: bosses can no longer crit you", "Melee hit cap: 8%", "Expertise: 6.5% stops dodges, 14% stops parries" }
 
 ---------------------------------------------------------------------------
+-- Hybrid builds
+---------------------------------------------------------------------------
+local PAL_SHOCK = {
+	{ "Head", 250599, "Stalwart Helm", "Blacksmithing" },
+	{ "Neck", 15411, "Mark of Fordring", "Quest 'In Dreams' - Western Plaguelands" },
+	{ "Neck", 22403, "Nacreous Shell Necklace", "Cannon Master Willey - Stratholme", "Alt" },
+	{ "Shoulders", 272745, "Premier Chevalier Shoulders", "PvP vendor", "BiS", nil, "A" },
+	{ "Shoulders", 226969, "Soulforge Spaulders", "Quest 'Anthion's Parting Words'" .. T05, "BiS", nil, "H" },
+	{ "Back", 272411, "Arcanoweave Cloak", PIX .. " - 75 Tarnished Undermine Real" },
+	{ "Chest", 252484, "Timbermaw Tunic", "Leatherworking" },
+	{ "Chest", 226973, "Soulforge Breastplate", "Quest 'Saving the Best for Last'" .. T05, "Alt" },
+	{ "Wrist", 19595, "Dryad's Wrist Bindings", "Warsong Gulch - Exalted" },
+	{ "Wrist", 226970, "Soulforge Bracers", "Quest 'An Earnest Proposition'" .. T05, "Alt" },
+	{ "Hands", 271940, "Theramore Gauntlets", "Theramore Expeditionary Force - Exalted", "BiS", nil, "A" },
+	{ "Hands", 226975, "Soulforge Gauntlets", "Quest 'Just Compensation'" .. T05, "BiS", nil, "H" },
+	{ "Waist", 272404, "Vindicator's Belt", PIX .. " - 100 Tarnished Undermine Real" },
+	{ "Waist", 226971, "Soulforge Belt", "Quest 'Just Compensation'" .. T05, "Alt" },
+	{ "Legs", 22753, "Sentinel's Lamellar Legguards", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Legs", 252606, "Pristine Scorpid Leggings", "Leatherworking", "BiS", nil, "H" },
+	{ "Feet", 272718, "Premier Chevalier Sabatons", "PvP vendor", "BiS", nil, "A" },
+	{ "Feet", 226974, "Soulforge Warboots", "Quest 'Anthion's Parting Words'" .. T05, "BiS", nil, "H" },
+	{ "Rings", 19325, "Don Julio's Band", "Alterac Valley - Exalted" },
+	{ "Rings", 275981, "Warden's Signet of Ferocity", "The Watchers - Exalted" },
+	{ "Rings", 272406, "Channeler's Ring", PIX .. " - 75 Tarnished Undermine Real", "Alt" },
+	{ "Trinkets", 272438, "Weakness Analyzer", PIX .. " - 125 Tarnished Undermine Real" },
+	{ "Trinkets", 280065, "Behemoth Bones", "Blackmaw Behemoth - Blackmaw Hold" },
+	{ "Trinkets", 22321, "Heart of Wyrmthalak", "Overlord Wyrmthalak - Lower Blackrock Spire", "Alt" },
+	{ "Trinkets", 13965, "Blackhand's Breadth", "Quest 'General Drakkisath's Demise' / 'For The Horde!'", "Alt" },
+	{ "Main Hand", 19323, "The Unstoppable Force", "Alterac Valley - Exalted", nil, "2H" },
+	{ "Ranged", 272435, "Libram of Law", PIX },
+	{ "Ranged", 23203, "Libram of Fervor", "World drop / Auction House", "Alt" },
+}
+local PAL_HOLYPROT = {
+	{ "Head", 272783, "Premier Field Marshal's Chevalier Faceguard", "PvP vendor", "BiS", nil, "A" },
+	{ "Head", 250599, "Stalwart Helm", "Blacksmithing", "BiS", nil, "H" },
+	{ "Neck", 19491, "Amulet of the Darkmoon", "Darkmoon Faire - 1200 Prize Tickets" },
+	{ "Shoulders", 20057, "Highlander's Plate Spaulders", "League of Arathor - Exalted", "BiS", nil, "A" },
+	{ "Shoulders", 20212, "Defiler's Plate Spaulders", "Defilers - Exalted", "BiS", nil, "H" },
+	{ "Back", 13397, "Stoneskin Gargoyle Cape", "Stonespine - Stratholme" },
+	{ "Chest", 12895, "Breastplate of the Chromatic Flight", "Quest 'Breastplate of the Chromatic Flight' - Upper Blackrock Spire" },
+	{ "Wrist", 19578, "Berserker Bracers", "Warsong Gulch vendor" },
+	{ "Hands", 271940, "Theramore Gauntlets", "Theramore Expeditionary Force - Exalted", "BiS", nil, "A" },
+	{ "Hands", 226990, "Soulforge Handguards", "Tier 0.5 quest", "BiS", nil, "H" },
+	{ "Waist", 272779, "Premier Knight-Captain's Chevalier Belt", "PvP vendor", "BiS", nil, "A" },
+	{ "Waist", 250573, "Warder's Waistguard", "Blacksmithing", "BiS", nil, "H" },
+	{ "Legs", 237825, "Sentinel's Plate Legguards", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Legs", 237826, "Outrider's Plate Legguards", "Warsong Outriders - Exalted", "BiS", nil, "H" },
+	{ "Feet", 272781, "Premier Knight-Champion's Chevalier Boots", "PvP vendor", "BiS", nil, "A" },
+	{ "Feet", 226974, "Soulforge Warboots", "Quest 'Anthion's Parting Words'" .. T05, "BiS", nil, "H" },
+	{ "Rings", 2246, "Myrmidon's Signet", "World drop / Auction House" },
+	{ "Rings", 275984, "Warden's Signet of Vigilance", "The Watchers - Exalted" },
+	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX },
+	{ "Trinkets", 20071, "Talisman of Arathor", "League of Arathor - Friendly", "BiS", nil, "A" },
+	{ "Trinkets", 14557, "The Lion Horn of Stormwind", "World drop / Auction House", "BiS", nil, "H" },
+	{ "Main Hand", 1728, "Teebu's Blazing Longsword", "Warchief Rend Blackhand - Upper Blackrock Spire" },
+	{ "Off Hand", 19321, "The Immovable Object", "Alterac Valley - Exalted", nil, "Shield" },
+	{ "Ranged", 272435, "Libram of Law", PIX },
+}
+local PAL_RETPROT = {
+	{ "Head", 272783, "Premier Field Marshal's Chevalier Faceguard", "PvP vendor", "BiS", nil, "A" },
+	{ "Head", 250599, "Stalwart Helm", "Blacksmithing", "BiS", nil, "H" },
+	{ "Neck", 19491, "Amulet of the Darkmoon", "Darkmoon Faire - 1200 Prize Tickets" },
+	{ "Shoulders", 20057, "Highlander's Plate Spaulders", "League of Arathor - Exalted", "BiS", nil, "A" },
+	{ "Shoulders", 20212, "Defiler's Plate Spaulders", "Defilers - Exalted", "BiS", nil, "H" },
+	{ "Back", 13397, "Stoneskin Gargoyle Cape", "Stonespine - Stratholme" },
+	{ "Chest", 12895, "Breastplate of the Chromatic Flight", "Quest 'Breastplate of the Chromatic Flight' - Upper Blackrock Spire" },
+	{ "Wrist", 19578, "Berserker Bracers", "Warsong Gulch vendor" },
+	{ "Hands", 271940, "Theramore Gauntlets", "Theramore Expeditionary Force - Exalted", "BiS", nil, "A" },
+	{ "Hands", 226990, "Soulforge Handguards", "Tier 0.5 quest", "BiS", nil, "H" },
+	{ "Waist", 272779, "Premier Knight-Captain's Chevalier Belt", "PvP vendor", "BiS", nil, "A" },
+	{ "Waist", 250573, "Warder's Waistguard", "Blacksmithing", "BiS", nil, "H" },
+	{ "Legs", 237825, "Sentinel's Plate Legguards", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Legs", 237826, "Outrider's Plate Legguards", "Warsong Outriders - Exalted", "BiS", nil, "H" },
+	{ "Feet", 272781, "Premier Knight-Champion's Chevalier Boots", "PvP vendor", "BiS", nil, "A" },
+	{ "Feet", 226974, "Soulforge Warboots", "Quest 'Anthion's Parting Words'" .. T05, "BiS", nil, "H" },
+	{ "Rings", 2246, "Myrmidon's Signet", "World drop / Auction House" },
+	{ "Rings", 275984, "Warden's Signet of Vigilance", "The Watchers - Exalted" },
+	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX },
+	{ "Trinkets", 20071, "Talisman of Arathor", "League of Arathor - Friendly", "BiS", nil, "A" },
+	{ "Trinkets", 14557, "The Lion Horn of Stormwind", "World drop / Auction House", "BiS", nil, "H" },
+	{ "Main Hand", 1728, "Teebu's Blazing Longsword", "Warchief Rend Blackhand - Upper Blackrock Spire" },
+	{ "Off Hand", 19321, "The Immovable Object", "Alterac Valley - Exalted", nil, "Shield" },
+	{ "Ranged", 272434, "Sentinel's Libram", PIX },
+}
+local WARRIOR_FURYPROT = {
+	{ "Head", 226869, "Faceguard of Heroism", "Quest 'Saving the Best for Last'" .. T05 },
+	{ "Neck", 19491, "Amulet of the Darkmoon", "Darkmoon Faire - 1200 Prize Tickets" },
+	{ "Shoulders", 20212, "Defiler's Plate Spaulders", "Defilers - Exalted", "BiS", nil, "H" },
+	{ "Shoulders", 20057, "Highlander's Plate Spaulders", "League of Arathor - Exalted", "BiS", nil, "A" },
+	{ "Back", 13397, "Stoneskin Gargoyle Cape", "Stonespine - Stratholme" },
+	{ "Chest", 12895, "Breastplate of the Chromatic Flight", "Quest 'Breastplate of the Chromatic Flight' - Upper Blackrock Spire" },
+	{ "Wrist", 19578, "Berserker Bracers", "Warsong Gulch vendor" },
+	{ "Hands", 272513, "Premier Champion's Mortarplate Gauntlets", "PvP vendor", "BiS", nil, "H" },
+	{ "Hands", 226870, "Handguards of Heroism", "Quest 'Just Compensation'" .. T05, "BiS", nil, "A" },
+	{ "Waist", 272512, "Premier Legionnaire's Mortarplate Girdle", "PvP vendor", "BiS", nil, "H" },
+	{ "Waist", 272403, "Valiant's Waistguard", PIX .. " - 100 Tarnished Undermine Real", "BiS", nil, "A" },
+	{ "Legs", 272508, "Premier General's Mortarplate Leggings", "PvP vendor", "BiS", nil, "H" },
+	{ "Legs", 237825, "Sentinel's Plate Legguards", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Feet", 272510, "Premier Centurion's Mortarplate Boots", "PvP vendor", "BiS", nil, "H" },
+	{ "Feet", 287033, "Furbolg Berserker's Boots", "Drop - Blackmaw Hold", "BiS", nil, "A" },
+	{ "Rings", 2246, "Myrmidon's Signet", "World drop / Auction House" },
+	{ "Rings", 275984, "Warden's Signet of Vigilance", "The Watchers - Exalted" },
+	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX },
+	{ "Trinkets", 18466, "Royal Seal of Eldre'Thalas", "Quest 'Codex of Defense' - Dire Maul" },
+	{ "Main Hand", 1728, "Teebu's Blazing Longsword", "Warchief Rend Blackhand - Upper Blackrock Spire" },
+	{ "Off Hand", 19321, "The Immovable Object", "Alterac Valley - Exalted", nil, "Shield" },
+	{ "Ranged", 13023, "Eaglehorn Long Bow", "World drop / Auction House" },
+}
+local PRIEST_SMITE = {
+	{ "Head", 226957, "Virtuous Cowl", "Quest 'Saving the Best for Last'" .. T05 },
+	{ "Neck", 19426, "Orb of the Darkmoon", "Darkmoon Faire - 1200 Prize Tickets" },
+	{ "Shoulders", 19050, "Mantle of the Timbermaw", "Tailoring 290" },
+	{ "Back", 272411, "Arcanoweave Cloak", PIX .. " - 75 Tarnished Undermine Real" },
+	{ "Chest", 226960, "Virtuous Gown", "Quest 'Saving the Best for Last'" .. T05 },
+	{ "Wrist", 19595, "Dryad's Wrist Bindings", "Warsong Gulch - Exalted" },
+	{ "Hands", 14146, "Gloves of Spell Mastery", "Tailoring 295 - BoE, Auction House" },
+	{ "Waist", 18405, "Belt of the Archmage", "Tailoring 295 - BoE, Auction House" },
+	{ "Legs", 237815, "Sentinel's Silk Leggings", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Legs", 237820, "Outrider's Silk Leggings", "Warsong Outriders - Exalted", "BiS", nil, "H" },
+	{ "Feet", 226959, "Virtuous Slippers", "Quest 'Anthion's Parting Words'" .. T05 },
+	{ "Rings", 275982, "Warden's Signet of Brilliance", "The Watchers - Exalted" },
+	{ "Rings", 22433, "Don Mauricio's Band of Domination", "Darkmaster Gandling - Scholomance" },
+	{ "Trinkets", 272438, "Weakness Analyzer", PIX .. " - 125 Tarnished Undermine Real" },
+	{ "Trinkets", 12930, "Briarwood Reed", "Jed Runewatcher - Upper Blackrock Spire" },
+	{ "Main Hand", 20070, "Sageclaw", "League of Arathor - Exalted", "BiS", nil, "A" },
+	{ "Main Hand", 20214, "Mindfang", "Defilers - Exalted", "BiS", nil, "H" },
+	{ "Off Hand", 19315, "Therazane's Touch", "Alterac Valley - Exalted" },
+	{ "Ranged", 13938, "Bonecreeper Stylus", "Darkmaster Gandling - Scholomance" },
+}
+local SHAMAN_ELEHANCE = {
+	{ "Head", 227021, "Face of The Five Thunders", "Quest 'Saving the Best for Last'" .. T05 },
+	{ "Neck", 22403, "Nacreous Shell Necklace", "Cannon Master Willey - Stratholme" },
+	{ "Shoulders", 227003, "Pauldrons of The Five Thunders", "Tier 0.5 quest" },
+	{ "Back", 272411, "Arcanoweave Cloak", PIX .. " - 75 Tarnished Undermine Real" },
+	{ "Chest", 227024, "Chain of The Five Thunders", "Tier 0.5 quest" },
+	{ "Wrist", 227017, "Bands of The Five Thunders", "Tier 0.5 quest" },
+	{ "Hands", 227006, "Gauntlets of The Five Thunders", "Tier 0.5 quest" },
+	{ "Waist", 18405, "Belt of the Archmage", "Tailoring 295 - BoE, Auction House" },
+	{ "Legs", 237815, "Sentinel's Silk Leggings", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Legs", 237820, "Outrider's Silk Leggings", "Warsong Outriders - Exalted", "BiS", nil, "H" },
+	{ "Feet", 227007, "Slippers of The Five Thunders", "Tier 0.5 quest" },
+	{ "Rings", 272406, "Channeler's Ring", PIX .. " - 75 Tarnished Undermine Real" },
+	{ "Rings", 19325, "Don Julio's Band", "Alterac Valley - Exalted" },
+	{ "Trinkets", 272438, "Weakness Analyzer", PIX .. " - 125 Tarnished Undermine Real" },
+	{ "Trinkets", 12930, "Briarwood Reed", "Jed Runewatcher - Upper Blackrock Spire" },
+	{ "Main Hand", 20069, "Ironbark Staff", "League of Arathor - Exalted", "BiS", "2H", "A" },
+	{ "Main Hand", 12592, "Blackblade of Shahram", "General Drakkisath - Upper Blackrock Spire", "BiS", "2H", "H" },
+	{ "Ranged", 23199, "Totem of the Storm", "World drop / Auction House" },
+}
+local MAGE_FROSTFIRE = {
+	{ "Head", 22267, "Spellweaver's Turban", "General Drakkisath - Upper Blackrock Spire" },
+	{ "Neck", 22403, "Nacreous Shell Necklace", "Cannon Master Willey - Stratholme" },
+	{ "Shoulders", 19050, "Mantle of the Timbermaw", "Tailoring 290" },
+	{ "Back", 272411, "Arcanoweave Cloak", PIX .. " - 75 Tarnished Undermine Real" },
+	{ "Chest", 14152, "Robe of the Archmage", "Tailoring" },
+	{ "Wrist", 19595, "Dryad's Wrist Bindings", "Warsong Gulch - Exalted" },
+	{ "Hands", 14146, "Gloves of Spell Mastery", "Tailoring 295 - BoE, Auction House" },
+	{ "Waist", 18405, "Belt of the Archmage", "Tailoring 295 - BoE, Auction House" },
+	{ "Legs", 237815, "Sentinel's Silk Leggings", "Silverwing Sentinels - Exalted", "BiS", nil, "A" },
+	{ "Legs", 237820, "Outrider's Silk Leggings", "Warsong Outriders - Exalted", "BiS", nil, "H" },
+	{ "Feet", 22231, "Kayser's Boots of Precision", "War Master Voone - Lower Blackrock Spire" },
+	{ "Rings", 272406, "Channeler's Ring", PIX .. " - 75 Tarnished Undermine Real" },
+	{ "Rings", 19325, "Don Julio's Band", "Alterac Valley - Exalted" },
+	{ "Trinkets", 13213, "Smolderweb's Eye", "Mother Smolderweb - Lower Blackrock Spire" },
+	{ "Trinkets", 272438, "Weakness Analyzer", PIX .. " - 125 Tarnished Undermine Real" },
+	{ "Main Hand", 944, "Elemental Mage Staff", "World drop / Auction House", nil, "2H" },
+	{ "Ranged", 19108, "Wand of Biting Cold", "Quest 'Hero of the Stormpike' / 'Hero of the Frostwolf' - Alterac Valley" },
+}
+local KL_NOTE = "Hybrid build. Gear, enchants and talents from Kami Labs."
+local KL_NO_STATS = "Kami Labs has not published a stat priority for this build."
+local ARCANUM_RAPIDITY = I(18329, "Arcanum of Rapidity")
+local CLOAK_MINOR_AGI  = S(13419, "Enchant Cloak - Minor Agility")
+local GLOVE_HEAL       = S(25079, "Enchant Gloves - Healing Power")
+local BOOT_GREATER_AGI = S(20023, "Enchant Boots - Greater Agility")
+local HYBRID_TANK_ENCH = En({
+	{ "Neck", S(1249060, "Enchant Necklace - Deflection") }, { "Back", S(20015, "Enchant Cloak - Superior Defense") },
+	{ "Chest", CHEST_STATS }, { "Wrist", WRIST_AGI }, { "Hands", S(25080, "Enchant Gloves - Superior Agility") },
+	{ "Feet", BOOT_GREATER_AGI }, { "One-hand weapon", S(23800, "Enchant Weapon - Agility") },
+	{ "Off Hand", S(20017, "Enchant Shield - Greater Stamina") },
+})
+local PAL_SHOCK_ENCH = En({
+	{ "Head", ARCANUM_RAPIDITY }, { "Neck", NECK_SP }, { "Back", CLOAK_MINOR_AGI }, { "Chest", CHEST_STATS },
+	{ "Wrist", S(20010, "Enchant Bracer - Superior Strength"), WRIST_SP },
+	{ "Hands", S(1248640, "Enchant Gloves - Superior Strength") }, { "Legs", ARCANUM_RAPIDITY },
+	{ "Feet", BOOT_GREATER_AGI, KIT }, { "Two-hand weapon", TWOH_MSP, WEP_CRUSADER },
+})
+local PRIEST_SMITE_ENCH = En({
+	{ "Neck", NECK_SP }, { "Chest", CHEST_MINT }, { "Wrist", WRIST_HEAL }, { "Hands", GLOVE_HEAL },
+	{ "Feet", S(20024, "Enchant Boots - Spirit") }, { "One-hand weapon", S(22749, "Enchant Weapon - Spell Power") },
+})
+local SHAMAN_ELEHANCE_ENCH = En({
+	{ "Neck", NECK_SP }, { "Back", CLOAK_MINOR_AGI }, { "Chest", CHEST_MINT }, { "Wrist", WRIST_HEAL },
+	{ "Hands", GLOVE_HEAL }, { "Feet", BOOT_GREATER_AGI }, { "Two-hand weapon", TWOH_MSP },
+})
+local MAGE_FROSTFIRE_ENCH = En({
+	{ "Neck", NECK_SP }, { "Chest", CHEST_MINT }, { "Wrist", WRIST_HEAL },
+	{ "Hands", S(25074, "Enchant Gloves - Frost Power") }, { "Two-hand weapon", TWOH_MSP },
+})
+
+---------------------------------------------------------------------------
 -- Registry
 ---------------------------------------------------------------------------
 local function Spec(key, name, icon, role, gear, stats, enchants, raid, note)
@@ -721,6 +921,8 @@ D.classes = {
 		Spec("MAGE_ARCANE", "Arcane", "Interface\\Icons\\Spell_Holy_MagicalSentry", "caster", MAGE_BASE, MAGE_STATS, MAGE_ENCH, MAGE_RAID),
 		Spec("MAGE_FIRE", "Fire", "Interface\\Icons\\Spell_Fire_FireBolt02", "caster", MAGE_FIRE, MAGE_STATS, MAGE_ENCH, MAGE_RAID),
 		Spec("MAGE_FROST", "Frost", "Interface\\Icons\\Spell_Frost_FrostBolt02", "caster", MAGE_FROST, MAGE_STATS, MAGE_ENCH, MAGE_RAID),
+		Spec("MAGE_FROSTFIRE", "Frostfire", "Interface\\Icons\\Spell_Fire_Fireball02", "caster", MAGE_FROSTFIRE,
+			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), MAGE_FROSTFIRE_ENCH, MAGE_RAID, KL_NOTE),
 	} },
 	{ token = "PALADIN", name = "Paladin", specs = {
 		Spec("PALADIN_HOLY", "Holy", "Interface\\Icons\\Spell_Holy_HolyBolt", "healer", PAL_HOLY,
@@ -729,6 +931,12 @@ D.classes = {
 			Stats(TANK_CAPS, { "Spell hit cap: 17%" }), PAL_PROT_ENCH, Raid(nil)),
 		Spec("PALADIN_RET", "Retribution", "Interface\\Icons\\Spell_Holy_AuraOfLight", "physical", PAL_RET,
 			Stats(PAL_CAPS, { "Wowhead lists caps, not a ranked priority." }), PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
+		Spec("PALADIN_SHOCK", "Shockadin", "Interface\\Icons\\Spell_Holy_SearingLight", "caster", PAL_SHOCK,
+			Stats(PAL_CAPS, { KL_NO_STATS }), PAL_SHOCK_ENCH, Raid(nil), KL_NOTE),
+		Spec("PALADIN_HOLYPROT", "Holy-Prot", "Interface\\Icons\\Spell_Holy_SealOfProtection", "tank", PAL_HOLYPROT,
+			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid(nil), KL_NOTE),
+		Spec("PALADIN_RETPROT", "Ret-Prot", "Interface\\Icons\\Spell_Holy_SealOfFury", "tank", PAL_RETPROT,
+			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid(nil), KL_NOTE),
 	} },
 	{ token = "PRIEST", name = "Priest", specs = {
 		Spec("PRIEST_DISC", "Discipline", "Interface\\Icons\\Spell_Holy_WordFortitude", "healer", PRIEST_DISC,
@@ -738,6 +946,8 @@ D.classes = {
 			Stats({ "Healing Power", "Intellect", "Spirit", "mp5", "Critical Strike" }), HEAL_ENCH, PRIEST_RAID),
 		Spec("PRIEST_SHADOW", "Shadow", "Interface\\Icons\\Spell_Shadow_ShadowWordPain", "caster", PRIEST_SHADOW,
 			Stats({ "Spell Power / Shadow Damage", "Hit and Critical Strike", "Intellect", "Spirit / mp5" }, { "17% hit is a long-term goal." }), SHADOW_ENCH, PRIEST_RAID),
+		Spec("PRIEST_SMITE", "Smite", "Interface\\Icons\\Spell_Holy_HolySmite", "caster", PRIEST_SMITE,
+			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), PRIEST_SMITE_ENCH, PRIEST_RAID, KL_NOTE),
 	} },
 	{ token = "ROGUE", name = "Rogue", specs = {
 		Spec("ROGUE_ASSA", "Assassination", "Interface\\Icons\\Ability_Rogue_Eviscerate", "physical", ROGUE_COMBAT,
@@ -757,6 +967,8 @@ D.classes = {
 		Spec("SHAMAN_RESTO", "Restoration", "Interface\\Icons\\Spell_Nature_MagicImmunity", "healer", SHAMAN_RESTO,
 			Stats({ "Healing Power", "Critical Strike", "Haste", "Spirit", "mp5" }, { "Rough estimate that may change." }), HEAL_ENCH,
 			Raid("Tier 1: Restoration set", SHAMAN_SETS.RESTO), NOT_PUBLISHED .. " Showing the general healer list."),
+		Spec("SHAMAN_ELEHANCE", "Elehance", "Interface\\Icons\\Spell_Nature_ChainLightning", "caster", SHAMAN_ELEHANCE,
+			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), SHAMAN_ELEHANCE_ENCH, Raid("Tier 1: Elemental set", SHAMAN_SETS.ELE), KL_NOTE),
 	} },
 	{ token = "WARLOCK", name = "Warlock", specs = {} },
 	{ token = "WARRIOR", name = "Warrior", specs = {
@@ -768,6 +980,8 @@ D.classes = {
 		Spec("WARRIOR_PROT", "Protection", "Interface\\Icons\\Ability_Warrior_DefensiveStance", "tank", WARRIOR_PROT,
 			Stats(TANK_CAPS, { "A balanced set maximizes Hit and Expertise; trade Defense against threat." }), PAL_PROT_ENCH, Raid(nil),
 			NOT_PUBLISHED .. " Showing the Protection Paladin list."),
+		Spec("WARRIOR_FURYPROT", "Fury-Prot", "Interface\\Icons\\INV_Shield_05", "tank", WARRIOR_FURYPROT,
+			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid(nil), KL_NOTE),
 	} },
 }
 

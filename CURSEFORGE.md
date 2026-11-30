@@ -8,6 +8,8 @@ Best in slot gear and talent builds for every class and spec in WoW Forever. Typ
 
 **BiS, realistic and options** - Every slot shows the best item, a realistic pick and good alternatives.
 
+**Hybrid builds** - Shockadin, Holy-Prot, Ret-Prot, Fury-Prot, Smite, Elehance and Frostfire have their own gear, enchants and talents.
+
 **Your gear at a glance** - The gear slots on the left mark each slot as BiS, realistic or upgrade.
 
 **Where it drops** - Click an item to see a 3D model of the boss and a map with the location. Set a waypoint in one click.

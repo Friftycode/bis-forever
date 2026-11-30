@@ -2,7 +2,7 @@ local _, ns = ...
 local D = {}
 ns.Data = D
 
-D.updated = "28 Nov 2026"
+D.updated = "30 Nov 2026"
 
 D.specs = {
 	{ key = "AFF",    name = "Affliction",          short = "Affliction",  icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
