@@ -39,16 +39,9 @@ end
 
 local function PhaseEntries(ctx, phase)
 	local entries = {}
-	if phase.source == "gear" then
-		for _, group in ipairs(ctx.spec.gear) do
-			for _, entry in ipairs(group.items) do
-				if U.FactionOK(entry) then entries[#entries + 1] = entry end
-			end
-		end
-	else
-		local tier = ctx.spec[phase.source] or ns.Data[phase.source]
-		for _, section in ipairs(tier.sections) do
-			for _, entry in ipairs(section.items) do entries[#entries + 1] = entry end
+	for _, group in ipairs(Gear.View(ctx.spec, phase).gear) do
+		for _, entry in ipairs(group.items) do
+			if U.FactionOK(entry) then entries[#entries + 1] = entry end
 		end
 	end
 	return entries
@@ -67,7 +60,7 @@ end
 local function SourceMenu(bar)
 	return function(_, root)
 		root:CreateRadio(L.SOURCE_ALL, function() return ns.char.sourceFilter == nil end, function() SetSource(nil) end)
-		local wasPlace = true
+		local wasPlace = false
 		for _, group in ipairs(bar.order or {}) do
 			if wasPlace and not group.place then root:CreateDivider() end
 			wasPlace = group.place
@@ -91,30 +84,70 @@ local function CycleSource(bar)
 	end
 end
 
+-- Phases with the same `tab` share one button (Pre-raid budget); the last level picked is kept
+local function TabPhases(tab)
+	local list = {}
+	for _, phase in ipairs(ns.Data.phases) do
+		if phase.tab == tab then list[#list + 1] = phase end
+	end
+	return list
+end
+
+local function BudgetMenu(_, root)
+	for _, phase in ipairs(TabPhases("budget")) do
+		root:CreateRadio(phase.label, function() return ns.char.phase == phase.key end, function() SelectPhase(phase.key) end)
+	end
+end
+
+local function CycleBudget()
+	local list = TabPhases("budget")
+	for i, phase in ipairs(list) do
+		if phase.key == ns.char.phase then return SelectPhase((list[i + 1] or list[1]).key) end
+	end
+	SelectPhase(list[1].key)
+end
+
 local function BuildBar(bar)
 	bar.buttons = {}
 	local previous
-	for i, phase in ipairs(ns.Data.phases) do
-		local button = W.Button(bar, 130, 30, phase.label)
-		if previous then button:SetPoint("LEFT", previous, "RIGHT", 6, 0) else button:SetPoint("LEFT", 0, 0) end
-		button:SetScript("OnClick", function() SelectPhase(phase.key) end)
-		button.phase = phase
-		bar.buttons[i] = button
-		previous = button
+	local seen = {}
+	for _, phase in ipairs(ns.Data.phases) do
+		if not (phase.tab and seen[phase.tab]) then
+			local button = W.Button(bar, 96, 30, phase.tabLabel or phase.label)
+			if previous then button:SetPoint("LEFT", previous, "RIGHT", 6, 0) else button:SetPoint("LEFT", 0, 0) end
+			button.phase = phase
+			button.tab = phase.tab
+			if phase.tab then
+				seen[phase.tab] = true
+				button:SetScript("OnClick", function()
+					local last = ns.Data.phaseByKey[ns.char.budgetPhase or ""]
+					SelectPhase((last and last.tab == phase.tab and last or phase).key)
+				end)
+			else
+				button:SetScript("OnClick", function() SelectPhase(phase.key) end)
+			end
+			bar.buttons[#bar.buttons + 1] = button
+			previous = button
+		end
 	end
 	bar.source = W.Dropdown(bar, 240, SourceMenu(bar), CycleSource(bar))
 	bar.source:SetPoint("RIGHT", 0, 0)
+	bar.budget = W.Dropdown(bar, 120, BudgetMenu, CycleBudget)
+	bar.budget:SetPoint("RIGHT", bar.source, "LEFT", -8, 0)
 end
 
 local function UpdateBar(bar, ctx)
 	local current = CurrentPhase(ctx)
+	if current.tab == "budget" then ctx.char.budgetPhase = current.key end
 	for _, button in ipairs(bar.buttons) do
 		local phase = button.phase
-		W.SetSelected(button, phase == current)
+		W.SetSelected(button, phase == current or (button.tab ~= nil and button.tab == current.tab))
 		local status = OpenStatus(phase, true)
-		button.text:SetText(phase.label .. (status ~= "" and U.Color(COLOR.faint, "  " .. status) or ""))
-		button:SetWidth(math.max(130, (button.text:GetStringWidth() or 100) + 28))
+		button.text:SetText((phase.tabLabel or phase.label) .. (status ~= "" and U.Color(COLOR.faint, "  " .. status) or ""))
+		button:SetWidth(math.max(96, (button.text:GetStringWidth() or 70) + 28))
 	end
+	bar.budget:SetShown(current.tab == "budget")
+	bar.budget:Update(current.label)
 	bar.order, bar.groups = Gear.SourceGroups(PhaseEntries(ctx, current))
 	if ctx.char.sourceFilter and not bar.groups[ctx.char.sourceFilter] then ctx.char.sourceFilter = nil end
 	bar.source:Update(SourceLabel(bar))
@@ -134,21 +167,35 @@ local function VisibleItems(group, ctx)
 	local items = {}
 	for _, entry in ipairs(group.items) do
 		local keep = U.FactionOK(entry) and Gear.Matches(entry, ctx.query) and Gear.SourceMatches(entry, ctx.char.sourceFilter)
-		if keep and entry.tag == "Alt" and not ctx.char.showAlt then keep = false end
+		if keep and (entry.tag == "Alt" or entry.tag == "Second") and not ctx.char.showAlt then keep = false end
 		if keep and ctx.char.hideOwned and ctx.equipped[entry.id] then keep = false end
 		if keep then items[#items + 1] = entry end
 	end
 	return items
 end
 
-local function RenderPreRaid(ctx)
+-- One short line above the list (Arthur 30.11.2026: less text). Set bonuses and raid notes
+-- stay in the data, but are not printed here.
+local function PhaseIntro(ctx, phase)
+	if phase.budget then
+		List.Text(L["BUDGET_" .. phase.budget], COLOR.muted)
+	elseif phase.source ~= "gear" then
+		local status = OpenStatus(phase)
+		List.Text((phase.raids or phase.label) .. (status ~= "" and U.Color(COLOR.faint, "   " .. status) or ""), COLOR.muted)
+	end
+	List.Gap(4)
+end
+
+local function Render(ctx)
+	local phase = CurrentPhase(ctx)
+	local view = Gear.View(ctx.spec, phase)
 	local shown = 0
-	if ctx.spec.note then List.Text(ctx.spec.note, COLOR.muted) end
-	for _, group in ipairs(ctx.spec.gear) do
+	PhaseIntro(ctx, phase)
+	for _, group in ipairs(view.gear) do
 		local items = VisibleItems(group, ctx)
 		if #items > 0 then
 			List.Anchor(group.slot)
-			local status = Gear.SlotStatus(ctx.spec, group.inv[1])
+			local status = Gear.SlotStatus(view, group.inv[1])
 			List.Header(group.slot, L.YOU_WEAR:format(WornText(group.inv)) .. "   " .. (STATUS[status] or ""))
 			if group.hint then List.Text(group.hint, COLOR.muted) end
 			for _, entry in ipairs(items) do
@@ -161,44 +208,11 @@ local function RenderPreRaid(ctx)
 	return shown
 end
 
-local function RenderTier(ctx, phase)
-	local tier = ctx.spec[phase.source] or ns.Data[phase.source]
-	local shown = 0
-	List.Header(phase.raids or phase.label, U.Color(COLOR.faint, OpenStatus(phase)))
-	if tier.intro then List.Text(tier.intro, COLOR.text) end
-	for _, section in ipairs(tier.sections) do
-		List.Gap(6)
-		List.Header(section.title)
-		if section.text then List.Text(section.text, COLOR.muted) end
-		for _, entry in ipairs(section.items) do
-			local visible = Gear.Matches(entry, ctx.query) and Gear.SourceMatches(entry, ctx.char.sourceFilter)
-			if visible and not (ctx.char.hideOwned and ctx.equipped[entry.id]) then
-				List.Entry(entry, "item", { own = Gear.Owned(entry.id, ctx.equipped) or "missing" })
-				shown = shown + 1
-			end
-		end
-	end
-	List.Gap(6)
-	List.Text(L.RAID_KEEP, COLOR.muted)
-	local filtering = (ctx.query and ctx.query ~= "") or ctx.char.sourceFilter
-	return filtering and shown or math.max(shown, 1)
-end
-
-local function Render(ctx)
-	local phase = CurrentPhase(ctx)
-	if phase.source == "gear" then return RenderPreRaid(ctx) end
-	return RenderTier(ctx, phase)
-end
-
-local function ShowDoll(ctx)
-	return CurrentPhase(ctx).source == "gear"
-end
-
 ns.Pages.Register({
 	key = "gear",
 	label = L.TAB_GEAR,
 	order = 1,
-	showDoll = ShowDoll,
+	showDoll = true,
 	filterHint = true,
 	Render = Render,
 	Bar = { Build = BuildBar, Update = UpdateBar },

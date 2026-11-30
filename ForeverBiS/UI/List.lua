@@ -29,6 +29,11 @@ local function RowTooltip(row)
 	if entry.src then
 		GameTooltip:AddLine(U.SourceIcon(entry.src) .. " " .. entry.src, COLOR.gold[1], COLOR.gold[2], COLOR.gold[3], true)
 	end
+	local cost, currency = U.Currency(entry.src)
+	if cost then
+		GameTooltip:AddLine(L.COSTS:format(cost), COLOR.bis[1], COLOR.bis[2], COLOR.bis[3], true)
+		GameTooltip:AddLine(L[currency.how], COLOR.muted[1], COLOR.muted[2], COLOR.muted[3], true)
+	end
 	if entry.value then
 		GameTooltip:AddLine(entry.value, COLOR.info[1], COLOR.info[2], COLOR.info[3], true)
 	end
@@ -414,7 +419,10 @@ function List.Entry(entry, kind, opts)
 
 	row.note:ClearAllPoints()
 	row.note:SetPoint("RIGHT", row, "RIGHT", -NOTE_RIGHT, 0)
-	W.SetText(row.note, entry.note or "")
+	local cost = kind == "item" and U.Currency(entry.src)
+	local note = entry.note or ""
+	if cost then note = U.Color(COLOR.bis, cost) .. (note ~= "" and ("   " .. note) or "") end
+	W.SetText(row.note, note)
 
 	local name = row.name:GetText()
 	local showCopy = kind ~= "link" and name ~= nil and name ~= ""

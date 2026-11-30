@@ -712,7 +712,7 @@ local PAL_SHOCK = {
 	{ "Trinkets", 22321, "Heart of Wyrmthalak", "Overlord Wyrmthalak - Lower Blackrock Spire", "Alt" },
 	{ "Trinkets", 13965, "Blackhand's Breadth", "Quest 'General Drakkisath's Demise' / 'For The Horde!'", "Alt" },
 	{ "Main Hand", 19323, "The Unstoppable Force", "Alterac Valley - Exalted", nil, "2H" },
-	{ "Ranged", 272435, "Libram of Law", PIX },
+	{ "Ranged", 272435, "Libram of Law", PIX .. " - 50 Tarnished Undermine Real" },
 	{ "Ranged", 23203, "Libram of Fervor", "World drop / Auction House", "Alt" },
 }
 local PAL_HOLYPROT = {
@@ -734,12 +734,12 @@ local PAL_HOLYPROT = {
 	{ "Feet", 226974, "Soulforge Warboots", "Quest 'Anthion's Parting Words'" .. T05, "BiS", nil, "H" },
 	{ "Rings", 2246, "Myrmidon's Signet", "World drop / Auction House" },
 	{ "Rings", 275984, "Warden's Signet of Vigilance", "The Watchers - Exalted" },
-	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX },
+	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX .. " - 125 Tarnished Undermine Real" },
 	{ "Trinkets", 20071, "Talisman of Arathor", "League of Arathor - Friendly", "BiS", nil, "A" },
 	{ "Trinkets", 14557, "The Lion Horn of Stormwind", "World drop / Auction House", "BiS", nil, "H" },
 	{ "Main Hand", 1728, "Teebu's Blazing Longsword", "Warchief Rend Blackhand - Upper Blackrock Spire" },
 	{ "Off Hand", 19321, "The Immovable Object", "Alterac Valley - Exalted", nil, "Shield" },
-	{ "Ranged", 272435, "Libram of Law", PIX },
+	{ "Ranged", 272435, "Libram of Law", PIX .. " - 50 Tarnished Undermine Real" },
 }
 local PAL_RETPROT = {
 	{ "Head", 272783, "Premier Field Marshal's Chevalier Faceguard", "PvP vendor", "BiS", nil, "A" },
@@ -760,12 +760,12 @@ local PAL_RETPROT = {
 	{ "Feet", 226974, "Soulforge Warboots", "Quest 'Anthion's Parting Words'" .. T05, "BiS", nil, "H" },
 	{ "Rings", 2246, "Myrmidon's Signet", "World drop / Auction House" },
 	{ "Rings", 275984, "Warden's Signet of Vigilance", "The Watchers - Exalted" },
-	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX },
+	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX .. " - 125 Tarnished Undermine Real" },
 	{ "Trinkets", 20071, "Talisman of Arathor", "League of Arathor - Friendly", "BiS", nil, "A" },
 	{ "Trinkets", 14557, "The Lion Horn of Stormwind", "World drop / Auction House", "BiS", nil, "H" },
 	{ "Main Hand", 1728, "Teebu's Blazing Longsword", "Warchief Rend Blackhand - Upper Blackrock Spire" },
 	{ "Off Hand", 19321, "The Immovable Object", "Alterac Valley - Exalted", nil, "Shield" },
-	{ "Ranged", 272434, "Sentinel's Libram", PIX },
+	{ "Ranged", 272434, "Sentinel's Libram", PIX .. " - 50 Tarnished Undermine Real" },
 }
 local WARRIOR_FURYPROT = {
 	{ "Head", 226869, "Faceguard of Heroism", "Quest 'Saving the Best for Last'" .. T05 },
@@ -785,7 +785,7 @@ local WARRIOR_FURYPROT = {
 	{ "Feet", 287033, "Furbolg Berserker's Boots", "Drop - Blackmaw Hold", "BiS", nil, "A" },
 	{ "Rings", 2246, "Myrmidon's Signet", "World drop / Auction House" },
 	{ "Rings", 275984, "Warden's Signet of Vigilance", "The Watchers - Exalted" },
-	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX },
+	{ "Trinkets", 272440, "Defender's Grip Stabilizer", PIX .. " - 125 Tarnished Undermine Real" },
 	{ "Trinkets", 18466, "Royal Seal of Eldre'Thalas", "Quest 'Codex of Defense' - Dire Maul" },
 	{ "Main Hand", 1728, "Teebu's Blazing Longsword", "Warchief Rend Blackhand - Upper Blackrock Spire" },
 	{ "Off Hand", 19321, "The Immovable Object", "Alterac Valley - Exalted", nil, "Shield" },

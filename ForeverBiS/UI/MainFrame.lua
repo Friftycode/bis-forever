@@ -2,7 +2,7 @@ local _, ns = ...
 local C, L, U, W = ns.C, ns.L, ns.U, ns.Widgets
 local List, Gear, Pages, Events = ns.List, ns.Gear, ns.Pages, ns.Events
 local COLOR, WINDOW = C.COLOR, C.WINDOW
-local DOLL_SLOT = { size = 38, gap = 3, columnGap = 10, top = 8 }
+local DOLL_SLOT = { size = 38, gap = 3, columnGap = 10, top = 26 }
 
 local Main = {}
 ns.Main = Main
@@ -195,7 +195,7 @@ local function DollTooltip(button)
 end
 
 local function JumpToSlot(button)
-	local group = Gear.GroupForInv(Gear.Spec(), button.inv)
+	local group = Gear.GroupForInv(Gear.View(Gear.Spec(), ns.Data.phaseByKey[ns.char.phase or ""]), button.inv)
 	local offset = group and List.AnchorOffset(group.slot)
 	if not offset then return end
 	local range = scroll.GetVerticalScrollRange and scroll:GetVerticalScrollRange() or offset
@@ -205,6 +205,9 @@ end
 local function BuildDoll()
 	doll = W.Panel(frame, COLOR.well, COLOR.line)
 	doll:SetWidth(WINDOW.dollWidth)
+	local title = doll:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	title:SetPoint("TOP", 0, -8)
+	title:SetText(L.EQUIPPED_COLUMN)
 	local size, step = DOLL_SLOT.size, DOLL_SLOT.size + DOLL_SLOT.gap
 	local left = (WINDOW.dollWidth - 2 * size - DOLL_SLOT.columnGap) / 2
 	for i, slot in ipairs(C.DOLL) do
@@ -437,7 +440,8 @@ function Main.Refresh()
 	child:SetHeight(List.Finish())
 	ShowEmptyResult(page, shown or 0, isEmpty, ctx)
 	UpdateHeader(ctx)
-	UpdateDoll(ctx.spec, ctx.equipped)
+	local phase = ns.Data.phaseByKey[ctx.char.phase or ""]
+	UpdateDoll(page.key == "gear" and Gear.View(ctx.spec, phase) or ctx.spec, ctx.equipped)
 	UpdateTabs(ctx)
 	UpdateFooter()
 end

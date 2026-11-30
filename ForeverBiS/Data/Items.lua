@@ -103,6 +103,8 @@ local I = {
 	skul        = { id = 13396,  name = "Skul's Ghastly Touch",       src = "Skul (rare) - Stratholme", note = "Shadow only" },
 }
 
+local function Slot(entry, slot) entry.slot = slot; return entry end
+
 local function E(key, tag)
 	local s = I[key]
 	assert(s, "WarlockBiS: unknown item " .. tostring(key))
@@ -198,29 +200,29 @@ D.raid = {
 			title = "Tier 1: Demonheart Raiment (raid, item level 65)",
 			text = "Which boss drops which piece is not known yet. Set: (2) +1% Hit, (3) Banish 1.5 sec faster, (4) up to +21 spell damage vs Demons, (5) Life Tap gives 20% more mana.",
 			items = {
-				{ id = 280887, name = "Demonheart Skullcap",  src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ id = 280882, name = "Demonheart Spaulders", src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ id = 280883, name = "Demonheart Robes",     src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ id = 280888, name = "Demonheart Gloves",    src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ id = 280886, name = "Demonheart Leggings",  src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ id = 280889, name = "Demonheart Boots",     src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Head", id = 280887, name = "Demonheart Skullcap",  src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Shoulders", id = 280882, name = "Demonheart Spaulders", src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Chest", id = 280883, name = "Demonheart Robes",     src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Hands", id = 280888, name = "Demonheart Gloves",    src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Legs", id = 280886, name = "Demonheart Leggings",  src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Feet", id = 280889, name = "Demonheart Boots",     src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
 			},
 		},
 		{
 			title = "Crafted Demonheart (Tailoring 300, item level 61, BoE)",
 			text = "Needs Malleable Essence of Nature (disenchanted raid loot) and Guardians of Hyjal reputation. Unique-Equipped: 1 crafted piece, 2 with the Rousing Seed Pod (Revered).",
 			items = {
-				{ id = 273942, name = "Demonheart Spaulders", src = "Tailoring 300 - Guardians of Hyjal", tag = "Crafted" },
-				{ id = 273941, name = "Demonheart Gloves",    src = "Tailoring 300 - Guardians of Hyjal", tag = "Crafted" },
-				{ id = 273940, name = "Demonheart Leggings",  src = "Tailoring 300 - Guardians of Hyjal (Friendly)", tag = "Crafted" },
-				{ id = 273943, name = "Demonheart Boots",     src = "Tailoring 300 - Guardians of Hyjal", tag = "Crafted" },
+				{ slot = "Shoulders", id = 273942, name = "Demonheart Spaulders", src = "Tailoring 300 - Guardians of Hyjal", tag = "Crafted" },
+				{ slot = "Hands", id = 273941, name = "Demonheart Gloves",    src = "Tailoring 300 - Guardians of Hyjal", tag = "Crafted" },
+				{ slot = "Legs", id = 273940, name = "Demonheart Leggings",  src = "Tailoring 300 - Guardians of Hyjal (Friendly)", tag = "Crafted" },
+				{ slot = "Feet", id = 273943, name = "Demonheart Boots",     src = "Tailoring 300 - Guardians of Hyjal", tag = "Crafted" },
 			},
 		},
 		{
 			title = "Onyxia's Lair",
 			text = "Blizzard has not revealed Onyxia's caster loot for Forever. Wear the trinket below for the fight: its effect is doubled against dragonkin.",
 			items = {
-				E("draconic", "Onyxia"),
+				Slot(E("draconic", "Onyxia"), "Trinkets"),
 			},
 		},
 	},

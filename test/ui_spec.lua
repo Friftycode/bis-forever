@@ -71,6 +71,15 @@ for key in pairs(ns.Data.spec) do
     end
   end
 end
+-- every spec has three budget lists with sources
+for key, s in pairs(ns.Data.spec) do
+  for level=1,3 do
+    local groups=s["budget"..level]
+    assert(groups and #groups>0, key.." has no budget "..level)
+    for _,g in ipairs(groups) do for _,e in ipairs(g.items) do assert(e.id and e.src and e.src~="", key.." budget entry without source") end end
+  end
+  assert(#s.budget3>=10, key.." budget 3 is short: "..#s.budget3)
+end
 -- every spec has a talent build for raid and leveling (direct or borrowed)
 local missing={}
 for key in pairs(ns.Data.spec) do for _,k in ipairs({"lev","raid","dun"}) do if not ns.TalentModel.Builds(key,k) then missing[#missing+1]=key..":"..k end end end

@@ -22,6 +22,7 @@ Core\Database.lua
 
 Data\Items.lua
 Data\Classes.lua
+Data\Budget.lua
 Data\Talents.lua
 Data\Phases.lua
 

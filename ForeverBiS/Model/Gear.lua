@@ -5,7 +5,10 @@ local Gear = {}
 ns.Gear = Gear
 
 local RANKED = { BiS = true, Realistic = true, Alt = true }
-local RANK = { BiS = 1, Realistic = 2, Alt = 3 }
+local RANK = { BiS = 1, Realistic = 2, Alt = 3, Best = 1, Second = 3, Tier = 1, Crafted = 2, Onyxia = 1 }
+-- Budget and raid tags shown with the same marks as the pre-raid list
+local STATUS_OF = { Best = "BiS", Second = "Alt", Tier = "BiS", Crafted = "Realistic", Onyxia = "BiS" }
+local views = setmetatable({}, { __mode = "k" })
 local itemIds
 local bankOpen = false
 
@@ -32,9 +35,58 @@ function Gear.SlotStatus(spec, inv)
 	local id = U.Equipped(inv)
 	if not id then return "empty" end
 	for _, entry in ipairs(group.items) do
-		if entry.id == id then return entry.tag end
+		if entry.id == id then return STATUS_OF[entry.tag] or entry.tag end
 	end
+	if spec.better and spec.better[id] then return "BiS" end
 	return "upgrade"
+end
+
+local function RaidGroups(spec)
+	local tier = spec.raid or ns.Data.raid
+	local bySlot = {}
+	for _, section in ipairs(tier and tier.sections or {}) do
+		for _, entry in ipairs(section.items) do
+			if entry.slot then
+				bySlot[entry.slot] = bySlot[entry.slot] or {}
+				table.insert(bySlot[entry.slot], entry)
+			end
+		end
+	end
+	local groups = {}
+	for _, group in ipairs(spec.gear) do
+		local items = {}
+		for _, entry in ipairs(bySlot[group.slot] or {}) do items[#items + 1] = entry end
+		for _, entry in ipairs(group.items) do items[#items + 1] = entry end
+		groups[#groups + 1] = { slot = group.slot, inv = group.inv, hint = group.hint, items = items }
+	end
+	return groups
+end
+
+local function AddIds(set, groups)
+	for _, group in ipairs(groups or {}) do
+		for _, entry in ipairs(group.items) do set[entry.id] = true end
+	end
+end
+
+-- The spec as one gear phase sees it: that phase's slot lists, and items known to be better.
+function Gear.View(spec, phase)
+	if not phase or not phase.field and phase.source == "gear" then return spec end
+	views[spec] = views[spec] or {}
+	local view = views[spec][phase.key]
+	if view then return view end
+	local better
+	local groups
+	if phase.budget then
+		groups = spec[phase.field] or {}
+		better = {}
+		AddIds(better, spec.gear)
+		for level = phase.budget + 1, 3 do AddIds(better, spec["budget" .. level]) end
+	else
+		groups = RaidGroups(spec)
+	end
+	view = setmetatable({ gear = groups, better = better }, { __index = spec })
+	views[spec][phase.key] = view
+	return view
 end
 
 function Gear.Progress(spec)

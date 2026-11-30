@@ -82,6 +82,12 @@ C.SOURCE_ICONS = {
 	drop = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
 }
 
+-- Items bought with something other than gold
+C.CURRENCIES = {
+	{ pattern = "(%d+) Tarnished Undermine Real", short = "%d Undermine Reals", how = "CURRENCY_REALS" },
+	{ pattern = "(%d+) Prize Tickets", short = "%d Prize Tickets", how = "CURRENCY_TICKETS" },
+}
+
 C.SOURCE_PATTERNS = {
 	{ "smith", { "Blacksmithing" } },
 	{ "craft", { "Tailoring", "Leatherworking", "Enchanting" } },
@@ -170,7 +176,7 @@ C.TALENT_KINDS = {
 	{ key = "pvp", label = L.KIND_PVP },
 }
 
-C.WINDOW = { width = 880, height = 704, listTop = 162, listBottom = 46, dollWidth = 124, barHeight = 40 }
+C.WINDOW = { width = 880, height = 724, listTop = 162, listBottom = 46, dollWidth = 124, barHeight = 40 }
 C.CHAT_PREFIX = "|cff9482c9BiS Forever|r: "
 
 C.LINKS = {

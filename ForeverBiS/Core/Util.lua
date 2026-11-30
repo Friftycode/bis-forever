@@ -80,6 +80,14 @@ function U.SourceType(src)
 	return "drop"
 end
 
+function U.Currency(src)
+	if not src then return nil end
+	for _, currency in ipairs(C.CURRENCIES) do
+		local amount = src:match(currency.pattern)
+		if amount then return currency.short:format(tonumber(amount)), currency end
+	end
+end
+
 function U.SourceIcon(src, size)
 	return U.Icon(C.SOURCE_ICONS[U.SourceType(src)], size)
 end

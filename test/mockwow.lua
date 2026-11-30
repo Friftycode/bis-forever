@@ -48,6 +48,7 @@ PanelTemplates_SetNumTabs=noop; PanelTemplates_SetTab=noop; PanelTemplates_TabRe
 local function fakeRoot()
   local r={}
   function r:CreateTitle() end
+  function r:CreateDivider() end
   function r:CreateButton(t,cb) cb() end
   function r:CreateRadio(t,isSel,setSel) isSel(); setSel() end
   return r
