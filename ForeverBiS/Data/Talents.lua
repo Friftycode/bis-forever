@@ -2,7 +2,7 @@
 local _, ns = ...
 local T = {}
 ns.Talents = T
-T.updated = "30 Nov 2026"
+T.updated = "2 Dec 2026"
 T.siteShort = { ["RankedBoost"] = "RB", ["Gamingcy"] = "GC", ["Kami Labs"] = "KL", ["Warcraft Tavern"] = "WT", ["Method"] = "ME" }
 T.trees = {
 	DRUID = { "Balance", "Feral Combat", "Restoration" },
@@ -18,22 +18,22 @@ T.trees = {
 -- id = { name, tree, row, col, maxRank, icon, prereq, text }
 T.nodes = {
 	-- DRUID
-	[104923] = { "Improved Wrath", 1, 1, 2, 5, 136006, 0, "Reduces the cast time of your Wrath spell by 0.5 sec and its Mana cost by 50%." },
+	[104923] = { "Starlight Wrath", 1, 1, 2, 5, 136006, 0, "Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%." },
 	[104924] = { "Genesis", 1, 1, 3, 5, 135730, 0, "Increases the periodic damage and healing done by your spells and abilities by 10%." },
 	[104925] = { "Moonglow", 1, 2, 1, 3, 136087, 0, "Reduces the Mana cost of your damaging spells by 25%." },
-	[104931] = { "Improved Moonfire", 1, 2, 2, 2, 136096, 0, "Increases the damage and critical strike chance of your Moonfire spell by 10%." },
+	[104931] = { "Moon and Stars", 1, 2, 2, 2, 136096, 0, "Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage." },
 	[104927] = { "Nature's Majesty", 1, 2, 3, 2, 135138, 0, "Increases your critical strike chance with spells and melee attacks by 4%." },
 	[104929] = { "Nature's Reach", 1, 2, 4, 2, 136065, 0, "Increases the range of your offensive Balance spells by 20% and improves your chance to hit by 4%." },
 	[104926] = { "Improved Entangling Roots", 1, 3, 1, 3, 136100, 0, "Increases the damage done by your Entangling Roots spell by 75%, and its victims can take up to 75% more damage without interrupting the effect." },
 	[104928] = { "Nature's Splendor", 1, 3, 3, 1, 136061, 104927, "Increases the duration of your Moonfire and Rejuvenation spells by 3 sec, your Regrowth spell by 6 sec, and your Insect Swarm spell by 2 sec." },
 	[104930] = { "Insect Swarm", 1, 4, 1, 1, 136045, 0, "The enemy target is swarmed by insects, decreasing their chance to hit with attacks by 2% and causing 48 Nature damage over 12 sec." },
 	[104932] = { "Vengeance", 1, 4, 2, 5, 136075, 104931, "Increases the critical strike damage bonus of your Arcane and Nature spells by 100%." },
-	[104933] = { "Improved Starfire", 1, 4, 3, 5, 135753, 0, "Reduces the cast time of Starfire by 0.5 sec and Starfire has a 15% chance to stun its target for 3 sec." },
+	[104933] = { "Improved Starfire", 1, 4, 3, 2, 135753, 0, "Your Starfire spell has a 15% chance to stun its target for 3 sec." },
 	[110844] = { "Overgrowth", 1, 5, 1, 2, 134196, 0, "Increases the maximum number of targets you may have affected by Entangling Roots by 2." },
 	[104934] = { "Nature's Grace", 1, 5, 2, 1, 136062, 0, "All non-periodic spell criticals grace you with a blessing of nature, increasing your spellcasting speed and reducing your global cooldown by 10% for 3 sec." },
-	[104935] = { "Eclipse", 1, 5, 3, 3, 236151, 0, "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec." },
-	[104936] = { "Moonfury", 1, 6, 2, 5, 136057, 0, "Increases the damage done by your Arcane and Nature spells by 10%." },
-	[104937] = { "Moonkin Form", 1, 7, 2, 1, 136036, 0, "Shapeshift into Moonkin Form, increasing Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects." },
+	[104935] = { "Eclipse", 1, 5, 3, 3, 236151, 0, "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec." },
+	[104936] = { "Dreamstate", 1, 6, 2, 5, 132123, 0, "When you cast Innervate on a target other than yourself, you gain 100% of the effect as well." },
+	[104937] = { "Moonkin Form", 1, 7, 2, 1, 136036, 0, "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects." },
 	[104938] = { "Ferocity", 2, 1, 2, 5, 132190, 0, "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by 5 Rage or Energy." },
 	[104939] = { "Furor", 2, 1, 3, 5, 135881, 0, "Gives you a 100% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores 100% of the Energy you had when last in Cat Form, plus 10 Energy per second spent outside Bear Form or Dire Bear Form, up to 100 Energy." },
 	[104943] = { "Feral Swiftness", 2, 2, 1, 2, 136095, 0, "Increases your movement speed while in Cat Form by 30%, and increases your chance to Dodge by 4%." },
@@ -586,16 +586,12 @@ T.specs = {
 				sites = { "Kami Labs", "Method" }, urls = { "https://kami-labs.fr/en/wow-forever/build-druide-equilibre-leveling-wow-forever/", "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents" } },
 		},
 		raid = {
-			sites = { "Gamingcy", "RankedBoost", "Warcraft Tavern" },
-			take = { [104920] = 1, [104922] = 2, [104923] = 3, [104924] = 3, [104925] = 3, [104927] = 3, [104928] = 3, [104929] = 3, [104930] = 3, [104931] = 3, [104932] = 3, [104933] = 3, [104934] = 3, [104935] = 3, [104936] = 3, [104937] = 3, [104957] = 3, [104958] = 1 },
-			{ title = "Balance DPS", pts = { 41, 0, 10 }, orderFrom = "guide",
-				ranks = { [104922] = 5, [104923] = 5, [104924] = 5, [104925] = 3, [104927] = 2, [104928] = 1, [104929] = 2, [104930] = 1, [104931] = 2, [104932] = 5, [104933] = 5, [104934] = 1, [104935] = 3, [104936] = 5, [104937] = 1, [104957] = 5 },
-				order = { 104923, 104923, 104923, 104923, 104923, 104924, 104924, 104924, 104924, 104924, 104925, 104925, 104925, 104931, 104931, 104927, 104927, 104929, 104929, 104928, 104930, 104932, 104932, 104932, 104932, 104932, 104933, 104933, 104933, 104933, 104933, 104934, 104935, 104935, 104935, 104936, 104936, 104936, 104936, 104936, 104937, 104957, 104957, 104957, 104957, 104957, 104922, 104922, 104922, 104922, 104922 },
-				sites = { "Gamingcy", "RankedBoost" }, urls = { "https://gamingcy.com/blog/wow-forever-talent-calculator", "https://rankedboost.com/world-of-warcraft/forever/build/druid/balance-dps/" } },
-			{ title = "Standard Balance Druid Build", pts = { 41, 0, 10 }, orderFrom = "suggested",
-				ranks = { [104920] = 3, [104923] = 5, [104924] = 5, [104925] = 3, [104927] = 2, [104928] = 1, [104929] = 2, [104930] = 1, [104931] = 2, [104932] = 5, [104933] = 5, [104934] = 1, [104935] = 3, [104936] = 5, [104937] = 1, [104957] = 2, [104958] = 5 },
-				order = { 104923, 104923, 104923, 104923, 104923, 104957, 104957, 104924, 104924, 104924, 104924, 104924, 104958, 104958, 104958, 104958, 104958, 104925, 104925, 104925, 104931, 104931, 104920, 104920, 104920, 104927, 104927, 104929, 104929, 104928, 104930, 104932, 104932, 104932, 104932, 104932, 104933, 104933, 104933, 104933, 104933, 104934, 104935, 104935, 104935, 104936, 104936, 104936, 104936, 104936, 104937 },
-				sites = { "Warcraft Tavern" }, urls = { "https://www.warcrafttavern.com/forever/guides/balance-druid/" } },
+			sites = { "Kami Labs" },
+			take = { [104920] = 1, [104922] = 1, [104923] = 1, [104924] = 1, [104925] = 1, [104927] = 1, [104928] = 1, [104929] = 1, [104930] = 1, [104931] = 1, [104932] = 1, [104933] = 1, [104934] = 1, [104935] = 1, [104936] = 1, [104937] = 1, [104958] = 1 },
+			{ title = "Balance Druid Build", pts = { 38, 0, 13 }, orderFrom = "suggested",
+				ranks = { [104920] = 3, [104922] = 5, [104923] = 5, [104924] = 5, [104925] = 3, [104927] = 2, [104928] = 1, [104929] = 2, [104930] = 1, [104931] = 2, [104932] = 5, [104933] = 2, [104934] = 1, [104935] = 3, [104936] = 5, [104937] = 1, [104958] = 5 },
+				order = { 104923, 104923, 104923, 104923, 104923, 104924, 104924, 104924, 104924, 104924, 104925, 104925, 104925, 104931, 104931, 104927, 104927, 104929, 104929, 104928, 104930, 104932, 104932, 104932, 104932, 104932, 104933, 104933, 104934, 104935, 104935, 104935, 104936, 104936, 104936, 104936, 104936, 104937, 104958, 104958, 104958, 104958, 104958, 104922, 104922, 104922, 104922, 104922, 104920, 104920, 104920 },
+				sites = { "Kami Labs" }, urls = { "https://kami-labs.fr/en/wow-forever/build-druide-equilibre-wow-forever/" } },
 		},
 	},
 	DRUID_FERAL = {
@@ -1050,8 +1046,8 @@ T.specs = {
 				sites = { "Method" }, urls = { "https://www.method.gg/wow-forever/wow-forever-rogue-leveling-guide-and-talents" } },
 		},
 		raid = {
-			sites = { "Gamingcy", "Method", "RankedBoost", "Warcraft Tavern" },
-			take = { [105708] = 4, [105709] = 4, [105710] = 4, [105712] = 4, [105713] = 4, [105714] = 4, [105715] = 3, [105716] = 4, [105717] = 1, [105718] = 3, [105719] = 4, [105720] = 4, [105721] = 4, [105722] = 4, [105730] = 1, [105736] = 2, [105737] = 4, [105739] = 4, [105741] = 2, [105759] = 2, [105760] = 4, [108100] = 1, [113398] = 2, [113633] = 3 },
+			sites = { "Gamingcy", "Method", "RankedBoost" },
+			take = { [105708] = 3, [105709] = 3, [105710] = 3, [105712] = 3, [105713] = 3, [105714] = 3, [105715] = 3, [105716] = 3, [105718] = 2, [105719] = 3, [105720] = 3, [105721] = 3, [105722] = 3, [105730] = 1, [105736] = 2, [105737] = 3, [105739] = 3, [105741] = 1, [105759] = 2, [105760] = 3, [108100] = 1, [113398] = 2, [113633] = 3 },
 			{ title = "Assassination DPS", pts = { 36, 13, 2 }, orderFrom = "guide",
 				ranks = { [105708] = 3, [105709] = 1, [105710] = 3, [105712] = 1, [105713] = 5, [105714] = 5, [105715] = 1, [105716] = 2, [105719] = 3, [105720] = 2, [105721] = 3, [105722] = 5, [105736] = 1, [105737] = 3, [105739] = 3, [105759] = 1, [105760] = 2, [113398] = 2, [113633] = 5 },
 				order = { 105708, 105708, 105708, 105722, 105722, 105722, 105722, 105722, 105721, 105721, 105721, 105739, 105739, 105739, 105720, 105720, 105716, 105716, 105714, 105714, 105714, 105714, 105714, 105715, 105713, 105713, 105713, 105713, 105713, 113633, 113633, 113633, 113633, 113633, 105712, 105710, 105710, 105710, 105709, 113398, 113398, 105737, 105737, 105737, 105719, 105719, 105736, 105759, 105719, 105760, 105760 },
@@ -1060,10 +1056,6 @@ T.specs = {
 				ranks = { [105708] = 3, [105709] = 1, [105710] = 3, [105712] = 1, [105713] = 2, [105714] = 3, [105715] = 1, [105716] = 2, [105718] = 1, [105719] = 3, [105720] = 1, [105721] = 3, [105722] = 5, [105730] = 3, [105736] = 2, [105737] = 3, [105739] = 3, [105741] = 2, [105759] = 2, [105760] = 1, [108100] = 1, [113633] = 5 },
 				order = { 105708, 105708, 105708, 105741, 105741, 105722, 105722, 105722, 105722, 105722, 105760, 105721, 105721, 105721, 105719, 105719, 105719, 105737, 105737, 105737, 105739, 105739, 105739, 105720, 105736, 105736, 105718, 105716, 105716, 105759, 105759, 105714, 105714, 105714, 105715, 108100, 105713, 105713, 105730, 105730, 105730, 113633, 113633, 113633, 113633, 113633, 105712, 105710, 105710, 105710, 105709 },
 				sites = { "Gamingcy" }, urls = { "https://gamingcy.com/blog/wow-forever-talent-calculator" } },
-			{ title = "Level 60 Assassination Build", pts = { 38, 11, 2 }, orderFrom = "suggested",
-				ranks = { [105708] = 3, [105709] = 1, [105710] = 5, [105712] = 1, [105713] = 5, [105714] = 5, [105716] = 5, [105717] = 2, [105718] = 2, [105719] = 3, [105720] = 1, [105721] = 3, [105722] = 5, [105737] = 3, [105739] = 3, [105741] = 2, [105760] = 2 },
-				order = { 105708, 105708, 105708, 105741, 105741, 105722, 105722, 105722, 105722, 105722, 105760, 105760, 105721, 105721, 105721, 105719, 105719, 105719, 105717, 105717, 105737, 105737, 105737, 105739, 105739, 105739, 105720, 105718, 105718, 105716, 105716, 105716, 105716, 105716, 105714, 105714, 105714, 105714, 105714, 105713, 105713, 105713, 105713, 105713, 105712, 105710, 105710, 105710, 105710, 105710, 105709 },
-				sites = { "Warcraft Tavern" }, urls = { "https://www.warcrafttavern.com/forever/guides/assassination-rogue/" } },
 		},
 	},
 	ROGUE_COMBAT = {
