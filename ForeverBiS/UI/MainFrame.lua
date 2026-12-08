@@ -9,6 +9,7 @@ ns.Main = Main
 
 local frame, scroll, child, doll, emptyState
 local dollButtons, tabButtons, pageBars = {}, {}, {}
+Main.dollButtons = dollButtons
 local refreshQueued = false
 
 local function SpecLabel(info, withRole)
@@ -176,19 +177,24 @@ local function BuildToolbar()
 	frame.progressText:SetPoint("BOTTOMLEFT", frame.progress, "TOPLEFT", 0, 4)
 end
 
+-- The column shows what each slot is meant to have: green when it is worn, red when not yet.
 local function DollTooltip(button)
 	GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
-	if U.Equipped(button.inv) then
+	if button.target then
+		GameTooltip:SetItemByID(button.target.id)
+	elseif U.Equipped(button.inv) then
 		GameTooltip:SetInventoryItem("player", button.inv)
 	else
 		GameTooltip:SetText(L.EMPTY_SLOT, 1, 1, 1)
 	end
-	GameTooltip:AddLine(" ")
-	GameTooltip:AddLine(ns.GearStatusText[button.status or "empty"] or "")
-	if button.better then
-		local own = C.OWN[button.betterWhere]
-		local name = U.ItemName(button.better.id, button.better.name)
-		GameTooltip:AddLine(U.Icon(C.TEX.CHECK, 12) .. " " .. L.OWNED_BETTER:format(name, own[1]:lower()), own[2][1], own[2][2], own[2][3], true)
+	if button.target then
+		GameTooltip:AddLine(" ")
+		local own = C.OWN[button.where or "missing"]
+		GameTooltip:AddLine(own[3], own[2][1], own[2][2], own[2][3])
+		local worn = U.Equipped(button.inv)
+		if button.where ~= "equipped" then
+			GameTooltip:AddLine(L.WEARING:format(worn and U.ItemName(worn) or L.STATUS_EMPTY:lower()), 0.7, 0.7, 0.7, true)
+		end
 	end
 	GameTooltip:AddLine(L.JUMP_TO_SLOT, 0.5, 0.5, 0.5)
 	GameTooltip:Show()
@@ -242,7 +248,7 @@ local function BuildDoll()
 	legend:SetPoint("BOTTOMLEFT", 10, 8)
 	legend:SetJustifyH("LEFT")
 	legend:SetSpacing(2)
-	legend:SetText(L.LEGEND:format(U.Color(C.WORN.BiS, "B"), U.Color(C.WORN.Realistic, "R"), U.Color(C.WORN.Alt, "O"), U.Color(C.WORN.upgrade, "!"), U.Icon(C.TEX.CHECK, 11)))
+	legend:SetText(L.LEGEND:format(U.Color(C.WORN.BiS, L.GREEN), U.Color(C.WORN.upgrade, L.RED), U.Icon(C.TEX.CHECK, 11)))
 end
 
 local function BuildEmptyState()
@@ -374,22 +380,28 @@ local function UpdateHeader(ctx)
 	frame.progressText:SetText(U.Color(COLOR.text, L.BIS_PROGRESS) .. "   " .. U.Color(COLOR.muted, L.SLOTS:format(progress.good, progress.total)))
 end
 
-local DOLL_MARKS = {
-	BiS = { "B", C.WORN.BiS }, Realistic = { "R", C.WORN.Realistic }, Alt = { "O", C.WORN.Alt }, skip = { "", C.WORN.skip },
-}
-
 local function UpdateDoll(spec, equipped)
 	for _, button in ipairs(dollButtons) do
-		local id = U.Equipped(button.inv)
-		button.icon:SetTexture(id and U.ItemIcon(id) or button.emptyTexture)
-		button.icon:SetDesaturated(not id)
 		button.status = Gear.SlotStatus(spec, button.inv)
-		local mark = DOLL_MARKS[button.status] or { "!", C.WORN.upgrade }
-		W.Flat(button, { 0, 0, 0, 0 }, mark[2], 2)
-		button.mark:SetText(mark[1])
-		button.mark:SetTextColor(mark[2][1], mark[2][2], mark[2][3])
-		button.better, button.betterWhere = Gear.BetterOwned(spec, button.inv, equipped)
-		button.check:SetShown(button.better ~= nil)
+		local target = button.status ~= "skip" and Gear.Target(spec, button.inv) or nil
+		button.target = target
+		if target then
+			local worn = U.Equipped(button.inv) == target.id
+			button.where = worn and "equipped" or Gear.Owned(target.id, equipped)
+			if button.where == "equipped" and not worn then button.where = "bags" end
+			button.icon:SetTexture(U.ItemIcon(target.id) or C.TEX.QUESTION)
+			button.icon:SetDesaturated(false)
+			W.Flat(button, { 0, 0, 0, 0 }, worn and C.WORN.BiS or C.WORN.upgrade, 2)
+			button.check:SetShown(not worn and button.where ~= nil)
+		else
+			local id = U.Equipped(button.inv)
+			button.where = nil
+			button.icon:SetTexture(id and U.ItemIcon(id) or button.emptyTexture)
+			button.icon:SetDesaturated(true)
+			W.Flat(button, { 0, 0, 0, 0 }, C.WORN.skip, 2)
+			button.check:Hide()
+		end
+		button.mark:SetText("")
 	end
 end
 

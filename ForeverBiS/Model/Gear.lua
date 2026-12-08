@@ -179,6 +179,30 @@ function Gear.BetterOwned(spec, inv, equipped)
 	end
 end
 
+-- The item a slot is meant to have in this view: the best ranked one on its list. Rings and trinkets
+-- share one list, so the second slot gets the second best.
+function Gear.Target(spec, inv)
+	local group = Gear.GroupForInv(spec, inv)
+	if not group then return nil end
+	local picks, seen = {}, {}
+	for i, entry in ipairs(group.items) do
+		if RANK[entry.tag] and U.FactionOK(entry) and not seen[entry.id] then
+			seen[entry.id] = true
+			picks[#picks + 1] = { entry = entry, rank = RANK[entry.tag], at = i }
+		end
+	end
+	table.sort(picks, function(a, b)
+		if a.rank ~= b.rank then return a.rank < b.rank end
+		return a.at < b.at
+	end)
+	for i, slot in ipairs(group.inv) do
+		if slot == inv then
+			local pick = picks[i] or picks[1]
+			return pick and pick.entry
+		end
+	end
+end
+
 ns.Events.On("BANKFRAME_OPENED", function() bankOpen = true; Gear.ScanBank() end)
 ns.Events.On("BANKFRAME_CLOSED", function() Gear.ScanBank(); bankOpen = false end)
 ns.Events.On("PLAYERBANKSLOTS_CHANGED", Gear.ScanBank)

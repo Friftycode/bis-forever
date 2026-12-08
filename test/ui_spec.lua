@@ -138,4 +138,34 @@ if mode~="fallback" then
   InCombatLockdown=nil
   print("learn test passed:", want.name)
 end
+-- the left column shows what each slot is meant to have: green when worn, red when not
+do
+  ForeverBiSCharDB.spec="WARLOCK_DEMO_S"; ForeverBiSCharDB.tab="gear"; ForeverBiSCharDB.phase="pre"; ForeverBiSCharDB.search=""
+  local spec=ns.Gear.View(ns.Data.spec.WARLOCK_DEMO_S, ns.Data.phaseByKey.pre)
+  local hands, neck = ns.Gear.Target(spec,10), ns.Gear.Target(spec,2)
+  assert(hands and neck, "targets")
+  local r1, r2 = ns.Gear.Target(spec,11), ns.Gear.Target(spec,12)
+  assert(r1 and r2 and r1.id~=r2.id, "two rings, two different targets")
+  local old=GetInventoryItemID
+  GetInventoryItemID=function(_,s) if s==10 then return hands.id end if s==2 then return 999999 end return old(nil,s) end
+  local seen={}
+  for _,b in ipairs(ns.Main.dollButtons) do
+    local o=b.SetBackdropBorderColor
+    b.SetBackdropBorderColor=function(self,r,g,bl,a) seen[self.inv]={r,g,bl}; if o then return o(self,r,g,bl,a) end end
+  end
+  if not rawget(ns.Main.frame,"_shown") then ns.Main.frame:Show() end
+  ns.Main.Refresh()
+  local green, red = ns.C.WORN.BiS, ns.C.WORN.upgrade
+  -- without the backdrop template (fallback) there is no frame colour to read
+  if mode~="fallback" then
+    assert(seen[10] and seen[10][1]==green[1] and seen[10][2]==green[2], "worn target is green")
+    assert(seen[2] and seen[2][1]==red[1] and seen[2][2]==red[2], "missing target is red")
+  end
+  for _,b in ipairs(ns.Main.dollButtons) do
+    if b.inv==10 then assert(b.target.id==hands.id and b.where=="equipped","hands target worn") end
+    if b.inv==2 then assert(b.target.id==neck.id and b.where~="equipped","neck target not worn "..tostring(b.where).." "..tostring(rawget(ns.Main.frame,"_shown"))) end
+  end
+  GetInventoryItemID=old
+  print("doll target test passed", hands.id, neck.id)
+end
 print(mode,"renders",renders,"talent views",talentViews,"viewer opens",opened,"handlers",calls)
