@@ -200,12 +200,12 @@ D.raid = {
 			title = "Tier 1: Demonheart Raiment (raid, item level 65)",
 			text = "Which boss drops which piece is not known yet. Set: (2) +1% Hit, (3) Banish 1.5 sec faster, (4) up to +21 spell damage vs Demons, (5) Life Tap gives 20% more mana.",
 			items = {
-				{ slot = "Head", id = 280887, name = "Demonheart Skullcap",  src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ slot = "Shoulders", id = 280882, name = "Demonheart Spaulders", src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ slot = "Chest", id = 280883, name = "Demonheart Robes",     src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ slot = "Hands", id = 280888, name = "Demonheart Gloves",    src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ slot = "Legs", id = 280886, name = "Demonheart Leggings",  src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
-				{ slot = "Feet", id = 280889, name = "Demonheart Boots",     src = "Raid drop (Hyjal Summit / Barrow Deeps)", tag = "Tier" },
+				{ slot = "Head", id = 280887, name = "Demonheart Skullcap",  src = "Raid drop - boss not known yet", tag = "Tier" },
+				{ slot = "Shoulders", id = 280882, name = "Demonheart Spaulders", src = "Raid drop - boss not known yet", tag = "Tier" },
+				{ slot = "Chest", id = 280883, name = "Demonheart Robes",     src = "Raid drop - boss not known yet", tag = "Tier" },
+				{ slot = "Hands", id = 280888, name = "Demonheart Gloves",    src = "Raid drop - boss not known yet", tag = "Tier" },
+				{ slot = "Legs", id = 280886, name = "Demonheart Leggings",  src = "Raid drop - boss not known yet", tag = "Tier" },
+				{ slot = "Feet", id = 280889, name = "Demonheart Boots",     src = "Raid drop - boss not known yet", tag = "Tier" },
 			},
 		},
 		{

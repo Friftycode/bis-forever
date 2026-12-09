@@ -139,15 +139,43 @@ local C = {
 }
 local CONS_NOTE = "Elixirs and food are lost on death; flasks are not. Potions share one cooldown."
 
--- Raid info per class (Tier 1 set bonuses are datamined Beta placeholders)
+-- Raid info per class
 local RAID_INTRO = "Raids open 9 Dec 2026: Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40). Loot is hidden until then, and item stats stay hidden until an item drops on your realm."
-local function Raid(title, bonus, extraItems)
+-- Tier 1 sets: the six raid pieces of each (item level 65). Which boss drops which piece is learned from the first
+-- kills. The set bonuses are left to the item tooltip: Blizzard changed them in early December and may again.
+local TIER = {
+	GLORY_DPS = { "Battlegear of Glory", { { "Head", 280904, "Helm of Glory" }, { "Shoulders", 280903, "Shoulders of Glory" }, { "Chest", 280902, "Breastplate of Glory" }, { "Hands", 280899, "Gauntlets of Glory" }, { "Legs", 280901, "Legplates of Glory" }, { "Feet", 280900, "Greaves of Glory" } } },
+	GLORY_TANK = { "Battleplate of Glory", { { "Head", 280910, "Greathelm of Glory" }, { "Shoulders", 280909, "Pauldrons of Glory" }, { "Chest", 280908, "Chestguard of Glory" }, { "Hands", 280905, "Handguards of Glory" }, { "Legs", 280907, "Legguards of Glory" }, { "Feet", 280906, "Sabatons of Glory" } } },
+	DEMONHEART = { "Demonheart Raiment", { { "Head", 280887, "Demonheart Skullcap" }, { "Shoulders", 280882, "Demonheart Spaulders" }, { "Chest", 280883, "Demonheart Robes" }, { "Hands", 280888, "Demonheart Gloves" }, { "Legs", 280886, "Demonheart Leggings" }, { "Feet", 280889, "Demonheart Boots" } } },
+	GRIMSTITCH = { "Grimstitch Armor", { { "Head", 280877, "Grimstitch Mask" }, { "Shoulders", 280876, "Grimstitch Spaulders" }, { "Chest", 280879, "Grimstitch Chestpiece" }, { "Hands", 280875, "Grimstitch Gloves" }, { "Legs", 280872, "Grimstitch Pants" }, { "Feet", 280878, "Grimstitch Boots" } } },
+	JUSTICE_HOLY = { "Justice Armor", { { "Head", 280936, "Justice Headpiece" }, { "Shoulders", 280935, "Justice Epaulets" }, { "Chest", 280934, "Justice Tunic" }, { "Hands", 280931, "Justice Gloves" }, { "Legs", 280933, "Justice Legplates" }, { "Feet", 280932, "Justice Treads" } } },
+	JUSTICE_RET = { "Justice Battlegear", { { "Head", 280930, "Justice Crown" }, { "Shoulders", 280929, "Justice Spaulders" }, { "Chest", 280928, "Justice Breastplate" }, { "Hands", 280925, "Justice Gauntlets" }, { "Legs", 280927, "Justice Leggings" }, { "Feet", 280926, "Justice Greaves" } } },
+	JUSTICE_PROT = { "Justice Battleplate", { { "Head", 280937, "Justice Greathelm" }, { "Shoulders", 280942, "Justice Pauldrons" }, { "Chest", 280941, "Justice Chestguard" }, { "Hands", 280938, "Justice Handguards" }, { "Legs", 280940, "Justice Legguards" }, { "Feet", 280939, "Justice Sabatons" } } },
+	MANAFLARE = { "Manaflare Regalia", { { "Head", 280455, "Manaflare Crown" }, { "Shoulders", 280454, "Manaflare Mantle" }, { "Chest", 280450, "Manaflare Robes" }, { "Hands", 280451, "Manaflare Gloves" }, { "Legs", 280453, "Manaflare Pants" }, { "Feet", 280452, "Manaflare Boots" } } },
+	CONV_SHADOW = { "Raiments of Conviction", { { "Head", 280924, "Crown of Conviction" }, { "Shoulders", 280923, "Mantle of Conviction" }, { "Chest", 280919, "Garb of Conviction" }, { "Hands", 280920, "Gloves of Conviction" }, { "Legs", 280922, "Pants of Conviction" }, { "Feet", 280921, "Treads of Conviction" } } },
+	CONV_HEAL = { "Vestments of Conviction", { { "Head", 280918, "Halo of Conviction" }, { "Shoulders", 280917, "Pauldrons of Conviction" }, { "Chest", 280912, "Robes of Conviction" }, { "Hands", 280913, "Handguards of Conviction" }, { "Legs", 280915, "Leggings of Conviction" }, { "Feet", 280914, "Boots of Conviction" } } },
+	SPIRIT_RESTO = { "The Spiritcaller", { { "Head", 280951, "Spiritcaller Helmet" }, { "Shoulders", 280944, "Spiritcaller Epaulets" }, { "Chest", 280950, "Spiritcaller Breastplate" }, { "Hands", 280949, "Spiritcaller Gauntlets" }, { "Legs", 280947, "Spiritcaller Pants" }, { "Feet", 280945, "Spiritcaller Greaves" } } },
+	SPIRIT_ENH = { "The Spiritcaller's Rage", { { "Head", 280957, "Spiritcaller Crown" }, { "Shoulders", 280956, "Spiritcaller Spaulders" }, { "Chest", 280955, "Spiritcaller Armor" }, { "Hands", 280952, "Spiritcaller Grips" }, { "Legs", 280954, "Spiritcaller Leggings" }, { "Feet", 280953, "Spiritcaller Treads" } } },
+	SPIRIT_ELE = { "The Spiritcaller's Storm", { { "Head", 280963, "Spiritcaller Headdress" }, { "Shoulders", 280962, "Spiritcaller Mantle" }, { "Chest", 280961, "Spiritcaller Embrace" }, { "Hands", 280958, "Spiritcaller Gloves" }, { "Legs", 280960, "Spiritcaller Kilt" }, { "Feet", 280959, "Spiritcaller Boots" } } },
+	WILDSTALKER = { "Wildstalker Armor", { { "Head", 280898, "Wildstalker's Helm" }, { "Shoulders", 280897, "Wildstalker's Spaulders" }, { "Chest", 280896, "Wildstalker's Breastplate" }, { "Hands", 280893, "Wildstalker's Gauntlets" }, { "Legs", 280895, "Wildstalker's Legguards" }, { "Feet", 280894, "Wildstalker's Greaves" } } },
+	GROVE_RESTO = { "Grovekeeper Raiment", { { "Head", 280977, "Grovekeeper Cover" }, { "Shoulders", 280976, "Grovekeeper Pauldrons" }, { "Chest", 280974, "Grovekeeper Chestguard" }, { "Hands", 280965, "Grovekeeper Handguards" }, { "Legs", 280971, "Grovekeeper Legguards" }, { "Feet", 280967, "Grovekeeper Boots" } } },
+	GROVE_BAL = { "Grovekeeper Eclipse", { { "Head", 280998, "Grovekeeper Eclipse head (Balance)" }, { "Shoulders", 280999, "Grovekeeper Shoulderpads" }, { "Chest", 281000, "Grovekeeper Eclipse chest (Balance)" }, { "Hands", 281003, "Grovekeeper Grips" }, { "Legs", 281001, "Grovekeeper Trousers" }, { "Feet", 281002, "Grovekeeper Stompers" } } },
+	GROVE_FERAL = { "Grovekeeper Ferocity", { { "Head", 280992, "Grovekeeper Ferocity head (Feral)" }, { "Shoulders", 280993, "Grovekeeper Mantle" }, { "Chest", 280994, "Grovekeeper Ferocity chest (Feral)" }, { "Hands", 280997, "Grovekeeper Mitts" }, { "Legs", 280995, "Grovekeeper Kilt" }, { "Feet", 280996, "Grovekeeper Sandals" } } },
+	GROVE_TANK = { "Grovekeeper Rage", { { "Head", 280986, "Grovekeeper Rage head (Guardian)" }, { "Shoulders", 280987, "Grovekeeper Spaulders" }, { "Chest", 280988, "Grovekeeper Rage chest (Guardian)" }, { "Hands", 280991, "Grovekeeper Gauntlets" }, { "Legs", 280989, "Grovekeeper Leggings" }, { "Feet", 280990, "Grovekeeper Treads" } } },
+}
+local TIER_SRC = "Raid drop - boss not known yet"
+local function Raid(key, extraItems)
 	local sections = {}
-	if title then sections[#sections + 1] = { title = title, text = bonus, items = {} } end
+	local set = key and TIER[key]
+	if set then
+		local items = {}
+		for _, e in ipairs(set[2]) do items[#items + 1] = { slot = e[1], id = e[2], name = e[3], src = TIER_SRC, tag = "Tier" } end
+		sections[1] = { title = "Tier 1: " .. set[1] .. " (raid, item level 65)",
+			text = "Set bonuses at 2, 3, 4 and 5 pieces: hover a piece. Blizzard changed them in early December and they may still change.", items = items }
+	end
 	sections[#sections + 1] = { title = "Onyxia's Lair", text = "Onyxia's loot for Forever has not been revealed.", items = extraItems or {} }
 	return { intro = RAID_INTRO, sections = sections }
 end
-local NO_SET = "Tier 1 set bonuses for this class have not been datamined yet."
 
 ---------------------------------------------------------------------------
 -- MAGE
@@ -193,7 +221,7 @@ local MAGE_ENCH = En({
 	{ "Hands", GLOVE_HASTE, KIT }, { "Legs", ARCANUM_FOCUS }, { "Feet", KIT },
 	{ "One-hand weapon", WEP_REV }, { "Two-hand weapon", TWOH_SB, TWOH_MSP }, { "Off Hand", OH_WISDOM },
 })
-local MAGE_RAID = Raid("Tier 1: Manaflare Regalia", NO_SET)
+local MAGE_RAID = Raid("MANAFLARE")
 
 ---------------------------------------------------------------------------
 -- PRIEST
@@ -266,7 +294,8 @@ local SHADOW_ENCH = En({
 	{ "Back", BACK_RES }, { "Chest", KIT }, { "Wrist", WRIST_SP }, { "Hands", KIT }, { "Legs", KIT },
 	{ "Feet", KIT }, { "Two-hand weapon", TWOH_SB },
 })
-local PRIEST_RAID = Raid("Tier 1: Vestments / Raiment of Conviction", NO_SET)
+local PRIEST_RAID = Raid("CONV_HEAL")
+local PRIEST_DPS_RAID = Raid("CONV_SHADOW")
 
 ---------------------------------------------------------------------------
 -- ROGUE
@@ -297,8 +326,7 @@ local ROGUE_SUB = Copy(ROGUE_COMBAT, {
 	{ "Main Hand", 12590, "Felstriker", "Warchief Rend Blackhand - Upper Blackrock Spire", "BiS" },
 	{ "Off Hand", 18392, "Distracting Dagger", "Prince Tortheldrin - Dire Maul West", "BiS" },
 })
-local ROGUE_RAID = Raid("Tier 1: rogue raid set",
-	"(2) +1% hit, (3) Kidney Shot cooldown -3 sec, (4) +36 Attack Power vs Humanoids, (5) Envenom and Eviscerate cost 5 less Energy.")
+local ROGUE_RAID = Raid("GRIMSTITCH")
 
 ---------------------------------------------------------------------------
 -- DRUID
@@ -400,12 +428,6 @@ local DRESTO_ENCH = En({
 	{ "Wrist", WRIST_HEAL }, { "Hands", KIT }, { "Legs", VORACITY_SPI }, { "Feet", BOOT_SPEED },
 	{ "One-hand weapon", WEP_INSIGHT }, { "Off Hand", OH_SPIRIT },
 })
-local DRUID_SETS = {
-	BAL = "(2) +1% hit, (3) Nature's Grasp cooldown -15 sec, (4) up to +21 spell damage vs Demons, (5) Insect Swarm lasts 3 sec longer.",
-	FERAL = "(2) +1% attack and cast speed, (3) Hibernate in Cat Form, (4) +36 Attack Power vs Demons, (5) Tiger's Fury cooldown -3 sec.",
-	TANK = "(2) +7 Defense, (3) Rebirth in Bear Form, (4) 1.2% less chance to be dodged or parried, (5) Berserk cooldown -15 sec.",
-	RESTO = "(2) +10 Spirit, (3) Barkskin cooldown -10 sec, (4) up to +26 healing and +9 damage, (5) Swiftmend cooldown -3 sec.",
-}
 
 ---------------------------------------------------------------------------
 -- HUNTER
@@ -598,10 +620,6 @@ local SHAMAN_RESTO = {
 	{ "Main Hand", 812, "Glowing Brightwood Staff", "World drop / Auction House", "Alt", "2H" },
 	{ "Off Hand", 19312, "Lei of the Lifegiver", "Alterac Valley - Exalted" },
 	{ "Ranged", 249398, "Polished Driftwood Icon", "Enchanting" },
-}
-local SHAMAN_SETS = {
-	ELE = "(2) +1% hit, (3) Earthbind Totem cooldown -2 sec, (4) up to +21 spell damage vs Elementals, (5) Lava Burst cooldown -1 sec.",
-	RESTO = "(2) +10 Spirit, (4) up to +26 healing and +9 damage, (5) Riptide cooldown -1 sec.",
 }
 
 ---------------------------------------------------------------------------
@@ -901,21 +919,21 @@ D.classes = {
 	{ token = "DRUID", name = "Druid", specs = {
 		Spec("DRUID_BAL", "Balance", "Interface\\Icons\\Spell_Nature_StarFall", "caster", DRUID_BAL,
 			Stats({ "Spell Power", "Hit", "Critical Strike" }, { "Wowhead has not published a full priority yet." }), BAL_ENCH,
-			Raid("Tier 1: Balance set", DRUID_SETS.BAL)),
+			Raid("GROVE_BAL")),
 		Spec("DRUID_FERAL", "Feral (Cat)", "Interface\\Icons\\Ability_Druid_CatForm", "physical", DRUID_FERAL,
 			Stats({ "Strength and Agility" }, { "Strength and Agility are the core stats for Feral DPS." }), FERAL_ENCH,
-			Raid("Tier 1: Feral set", DRUID_SETS.FERAL)),
+			Raid("GROVE_FERAL")),
 		Spec("DRUID_TANK", "Feral (Bear)", "Interface\\Icons\\Ability_Racial_BearForm", "tank", DRUID_TANK,
 			Stats({ "Stamina", "Armor", "Hit (rings and neck)" }, { "Stamina matters most for tanking; bonus armor adds a lot of defense." }), FERAL_ENCH,
-			Raid("Tier 1: Bear set", DRUID_SETS.TANK), "Enchants shown are the Feral (Cat) list."),
+			Raid("GROVE_TANK"), "Enchants shown are the Feral (Cat) list."),
 		Spec("DRUID_RESTO", "Restoration", "Interface\\Icons\\Spell_Nature_HealingTouch", "healer", DRUID_RESTO,
 			Stats({ "Healing Power", "Mana stats (Spirit, Intellect, mp5)" }, { "Mana stats count a bit more than usual because Reflection was buffed." }), DRESTO_ENCH,
-			Raid("Tier 1: Restoration set", DRUID_SETS.RESTO)),
+			Raid("GROVE_RESTO")),
 	} },
 	{ token = "HUNTER", name = "Hunter", specs = {
-		Spec("HUNTER_BM", "Beast Mastery", "Interface\\Icons\\Ability_Hunter_BeastTaming", "hunter", HUNTER_BM, HUNTER_STATS, PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
-		Spec("HUNTER_MM", "Marksmanship", "Interface\\Icons\\Ability_Marksmanship", "hunter", HUNTER_MM, HUNTER_STATS, PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
-		Spec("HUNTER_SV", "Survival", "Interface\\Icons\\Ability_Hunter_SwiftStrike", "hunter", HUNTER_SV, HUNTER_STATS, PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
+		Spec("HUNTER_BM", "Beast Mastery", "Interface\\Icons\\Ability_Hunter_BeastTaming", "hunter", HUNTER_BM, HUNTER_STATS, PHYS_ENCH, Raid("WILDSTALKER"), NOT_PUBLISHED .. " Showing the general physical list."),
+		Spec("HUNTER_MM", "Marksmanship", "Interface\\Icons\\Ability_Marksmanship", "hunter", HUNTER_MM, HUNTER_STATS, PHYS_ENCH, Raid("WILDSTALKER"), NOT_PUBLISHED .. " Showing the general physical list."),
+		Spec("HUNTER_SV", "Survival", "Interface\\Icons\\Ability_Hunter_SwiftStrike", "hunter", HUNTER_SV, HUNTER_STATS, PHYS_ENCH, Raid("WILDSTALKER"), NOT_PUBLISHED .. " Showing the general physical list."),
 	} },
 	{ token = "MAGE", name = "Mage", specs = {
 		Spec("MAGE_ARCANE", "Arcane", "Interface\\Icons\\Spell_Holy_MagicalSentry", "caster", MAGE_BASE, MAGE_STATS, MAGE_ENCH, MAGE_RAID),
@@ -926,17 +944,17 @@ D.classes = {
 	} },
 	{ token = "PALADIN", name = "Paladin", specs = {
 		Spec("PALADIN_HOLY", "Holy", "Interface\\Icons\\Spell_Holy_HolyBolt", "healer", PAL_HOLY,
-			Stats({ "Healing Power", "Intellect", "Spirit / mp5" }, { "Wowhead has not published a full priority yet." }), PAL_HOLY_ENCH, Raid(nil)),
+			Stats({ "Healing Power", "Intellect", "Spirit / mp5" }, { "Wowhead has not published a full priority yet." }), PAL_HOLY_ENCH, Raid("JUSTICE_HOLY")),
 		Spec("PALADIN_PROT", "Protection", "Interface\\Icons\\Spell_Holy_DevotionAura", "tank", PAL_PROT,
-			Stats(TANK_CAPS, { "Spell hit cap: 17%" }), PAL_PROT_ENCH, Raid(nil)),
+			Stats(TANK_CAPS, { "Spell hit cap: 17%" }), PAL_PROT_ENCH, Raid("JUSTICE_PROT")),
 		Spec("PALADIN_RET", "Retribution", "Interface\\Icons\\Spell_Holy_AuraOfLight", "physical", PAL_RET,
-			Stats(PAL_CAPS, { "Wowhead lists caps, not a ranked priority." }), PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
+			Stats(PAL_CAPS, { "Wowhead lists caps, not a ranked priority." }), PHYS_ENCH, Raid("JUSTICE_RET"), NOT_PUBLISHED .. " Showing the general physical list."),
 		Spec("PALADIN_SHOCK", "Shockadin", "Interface\\Icons\\Spell_Holy_SearingLight", "caster", PAL_SHOCK,
-			Stats(PAL_CAPS, { KL_NO_STATS }), PAL_SHOCK_ENCH, Raid(nil), KL_NOTE),
+			Stats(PAL_CAPS, { KL_NO_STATS }), PAL_SHOCK_ENCH, Raid("JUSTICE_HOLY"), KL_NOTE),
 		Spec("PALADIN_HOLYPROT", "Holy-Prot", "Interface\\Icons\\Spell_Holy_SealOfProtection", "tank", PAL_HOLYPROT,
-			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid(nil), KL_NOTE),
+			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid("JUSTICE_PROT"), KL_NOTE),
 		Spec("PALADIN_RETPROT", "Ret-Prot", "Interface\\Icons\\Spell_Holy_SealOfFury", "tank", PAL_RETPROT,
-			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid(nil), KL_NOTE),
+			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid("JUSTICE_PROT"), KL_NOTE),
 	} },
 	{ token = "PRIEST", name = "Priest", specs = {
 		Spec("PRIEST_DISC", "Discipline", "Interface\\Icons\\Spell_Holy_WordFortitude", "healer", PRIEST_DISC,
@@ -945,9 +963,9 @@ D.classes = {
 		Spec("PRIEST_HOLY", "Holy", "Interface\\Icons\\Spell_Holy_GuardianSpirit", "healer", PRIEST_HOLY,
 			Stats({ "Healing Power", "Intellect", "Spirit", "mp5", "Critical Strike" }), HEAL_ENCH, PRIEST_RAID),
 		Spec("PRIEST_SHADOW", "Shadow", "Interface\\Icons\\Spell_Shadow_ShadowWordPain", "caster", PRIEST_SHADOW,
-			Stats({ "Spell Power / Shadow Damage", "Hit and Critical Strike", "Intellect", "Spirit / mp5" }, { "17% hit is a long-term goal." }), SHADOW_ENCH, PRIEST_RAID),
+			Stats({ "Spell Power / Shadow Damage", "Hit and Critical Strike", "Intellect", "Spirit / mp5" }, { "17% hit is a long-term goal." }), SHADOW_ENCH, PRIEST_DPS_RAID),
 		Spec("PRIEST_SMITE", "Smite", "Interface\\Icons\\Spell_Holy_HolySmite", "caster", PRIEST_SMITE,
-			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), PRIEST_SMITE_ENCH, PRIEST_RAID, KL_NOTE),
+			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), PRIEST_SMITE_ENCH, PRIEST_DPS_RAID, KL_NOTE),
 	} },
 	{ token = "ROGUE", name = "Rogue", specs = {
 		Spec("ROGUE_ASSA", "Assassination", "Interface\\Icons\\Ability_Rogue_Eviscerate", "physical", ROGUE_COMBAT,
@@ -960,28 +978,28 @@ D.classes = {
 	} },
 	{ token = "SHAMAN", name = "Shaman", specs = {
 		Spec("SHAMAN_ELE", "Elemental", "Interface\\Icons\\Spell_Nature_Lightning", "caster", SHAMAN_ELE,
-			Stats({ "Hit (to 17%)", "Spell Power" }), MAGE_ENCH, Raid("Tier 1: Elemental set", SHAMAN_SETS.ELE),
+			Stats({ "Hit (to 17%)", "Spell Power" }), MAGE_ENCH, Raid("SPIRIT_ELE"),
 			NOT_PUBLISHED .. " Showing the general caster list."),
 		Spec("SHAMAN_ENH", "Enhancement", "Interface\\Icons\\Spell_Nature_LightningShield", "physical", SHAMAN_ENH,
-			Stats({ "Hit (to 8%)" }, { "Keep hit at 8%." }), PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
+			Stats({ "Hit (to 8%)" }, { "Keep hit at 8%." }), PHYS_ENCH, Raid("SPIRIT_ENH"), NOT_PUBLISHED .. " Showing the general physical list."),
 		Spec("SHAMAN_RESTO", "Restoration", "Interface\\Icons\\Spell_Nature_MagicImmunity", "healer", SHAMAN_RESTO,
 			Stats({ "Healing Power", "Critical Strike", "Haste", "Spirit", "mp5" }, { "Rough estimate that may change." }), HEAL_ENCH,
-			Raid("Tier 1: Restoration set", SHAMAN_SETS.RESTO), NOT_PUBLISHED .. " Showing the general healer list."),
+			Raid("SPIRIT_RESTO"), NOT_PUBLISHED .. " Showing the general healer list."),
 		Spec("SHAMAN_ELEHANCE", "Elehance", "Interface\\Icons\\Spell_Nature_ChainLightning", "caster", SHAMAN_ELEHANCE,
-			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), SHAMAN_ELEHANCE_ENCH, Raid("Tier 1: Elemental set", SHAMAN_SETS.ELE), KL_NOTE),
+			Stats(nil, { "Spell hit cap: 17%", KL_NO_STATS }), SHAMAN_ELEHANCE_ENCH, Raid("SPIRIT_ELE"), KL_NOTE),
 	} },
 	{ token = "WARLOCK", name = "Warlock", specs = {} },
 	{ token = "WARRIOR", name = "Warrior", specs = {
 		Spec("WARRIOR_ARMS", "Arms", "Interface\\Icons\\Ability_Warrior_SavageBlow", "physical", WARRIOR_ARMS,
-			Stats({ "Hit (to 8%)", "Expertise" }), PHYS_ENCH, Raid(nil), NOT_PUBLISHED .. " Showing the general physical list."),
+			Stats({ "Hit (to 8%)", "Expertise" }), PHYS_ENCH, Raid("GLORY_DPS"), NOT_PUBLISHED .. " Showing the general physical list."),
 		Spec("WARRIOR_FURY", "Fury", "Interface\\Icons\\Ability_Warrior_InnerRage", "physical", WARRIOR_FURY,
-			Stats({ "Hit (to 8%)", "Expertise" }, { "Hit on wrists and feet loses value above the cap." }), PHYS_ENCH, Raid(nil),
+			Stats({ "Hit (to 8%)", "Expertise" }, { "Hit on wrists and feet loses value above the cap." }), PHYS_ENCH, Raid("GLORY_DPS"),
 			NOT_PUBLISHED .. " Showing the general physical list."),
 		Spec("WARRIOR_PROT", "Protection", "Interface\\Icons\\Ability_Warrior_DefensiveStance", "tank", WARRIOR_PROT,
-			Stats(TANK_CAPS, { "A balanced set maximizes Hit and Expertise; trade Defense against threat." }), PAL_PROT_ENCH, Raid(nil),
+			Stats(TANK_CAPS, { "A balanced set maximizes Hit and Expertise; trade Defense against threat." }), PAL_PROT_ENCH, Raid("GLORY_TANK"),
 			NOT_PUBLISHED .. " Showing the Protection Paladin list."),
 		Spec("WARRIOR_FURYPROT", "Fury-Prot", "Interface\\Icons\\INV_Shield_05", "tank", WARRIOR_FURYPROT,
-			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid(nil), KL_NOTE),
+			Stats(TANK_CAPS, { KL_NO_STATS }), HYBRID_TANK_ENCH, Raid("GLORY_TANK"), KL_NOTE),
 	} },
 }
 
