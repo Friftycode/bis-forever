@@ -6,3 +6,4 @@ CLAUDE.md
 .lua/
 
 .research/
+__pycache__/
