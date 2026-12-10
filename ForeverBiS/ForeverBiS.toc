@@ -2,7 +2,7 @@
 ## Title: BiS Forever
 ## Notes: Best in slot gear and talents for every class and spec in WoW Forever, with where gear drops, a wishlist, stats, enchants and consumables. /bis
 ## Author: Friftycode
-## Version: 2026.12.9.2
+## Version: 2026.12.10
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## SavedVariables: ForeverBiSDB
 ## SavedVariablesPerCharacter: ForeverBiSCharDB
@@ -21,6 +21,7 @@ Core\Events.lua
 Core\Database.lua
 
 Data\Items.lua
+Data\Raid.lua
 Data\Classes.lua
 Data\Budget.lua
 Data\Talents.lua

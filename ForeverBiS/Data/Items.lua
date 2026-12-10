@@ -1,8 +1,8 @@
-local _, ns = ...
+﻿local _, ns = ...
 local D = {}
 ns.Data = D
 
-D.updated = "30 Nov 2026"
+D.updated = "10 Dec 2026"
 
 D.specs = {
 	{ key = "AFF",    name = "Affliction",          short = "Affliction",  icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
@@ -145,7 +145,7 @@ D.preraid.DEMO_S = {
 	S("Back",      {15},     { E("arcanoweave","BiS"), E("archivist","Alt") }),
 	S("Chest",     {5},      { E("robeVoid","BiS"), E("darkSummons","Realistic"), E("winterNight","Alt") }),
 	S("Wrist",     {9},      { E("dryad","BiS"), E("sublime","Realistic"), E("hcBracers","Alt") }),
-	S("Hands",     {10},     { E("deathmistW","BiS"), E("feltGloves","Realistic"), E("spellMast","Alt") }),
+	S("Hands",     {10},     { E("feltGloves","BiS"), E("deathmistW","Alt"), E("spellMast","Alt") }),
 	S("Waist",     {6},      { E("archmage","BiS"), E("banthok","Realistic"), E("magCord","Alt") }),
 	S("Legs",      {7},      { E("torment","BiS"), E("outrider","Alt"), E("sentinel","Alt") }),
 	S("Feet",      {8},      { E("kayser","BiS"), E("omnicast","Alt"), E("mBootsSW","Alt") }),
@@ -163,7 +163,7 @@ D.preraid.DEMO_F = {
 	S("Back",      {15},     { E("arcanoweave","BiS"), E("mCloak","Alt") }),
 	S("Chest",     {5},      { E("robeVoid","BiS"), E("darkSummons","Realistic") }),
 	S("Wrist",     {9},      { E("dryad","BiS"), E("sublime","Realistic"), E("hcBracers","Alt") }),
-	S("Hands",     {10},     { E("deathmistW","BiS"), E("infernoGl","Realistic"), E("spellMast","Alt") }),
+	S("Hands",     {10},     { E("infernoGl","BiS"), E("spellMast","Alt"), E("deathmistW","Alt") }),
 	S("Waist",     {6},      { E("archmage","BiS"), E("banthok","Realistic"), E("magCord","Alt") }),
 	S("Legs",      {7},      { E("skyshroud","BiS"), E("outrider","Alt"), E("sentinel","Alt") }),
 	S("Feet",      {8},      { E("omnicast","BiS"), E("mBootsMag","Alt") }),
@@ -176,7 +176,7 @@ D.preraid.DEMO_F = {
 
 D.preraid.DESTRO = {
 	S("Head",      {1},      { E("turban","BiS"), E("mHatMagic","Alt"), E("feltHat","Alt") }),
-	S("Neck",      {2},      { E("orbDMF","BiS"), E("nacreous","Realistic") }),
+	S("Neck",      {2},      { E("nacreous","BiS"), E("orbDMF","Alt") }),
 	S("Shoulders", {3},      { E("timbermaw","BiS"), E("burial","Realistic"), E("argentSh","Alt"), E("mMantleMag","Alt") }),
 	S("Back",      {15},     { E("arcanoweave","BiS"), E("mCloak","Alt") }),
 	S("Chest",     {5},      { E("robeVoid","BiS"), E("darkSummons","Realistic") }),
@@ -194,7 +194,7 @@ D.preraid.DESTRO = {
 
 -- Raid (Hyjal Summit, Barrow Deeps, Onyxia's Lair open 9 Dec 2026). Same for every spec.
 D.raid = {
-	intro = "Raids open 9 Dec 2026: Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40). Loot tables are hidden until then, and item stats stay hidden until an item drops on your realm.",
+	intro = "Raids opened 9 Dec 2026: Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40).",
 	sections = {
 		{
 			title = "Tier 1: Demonheart Raiment (raid, item level 65)",

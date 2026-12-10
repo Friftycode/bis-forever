@@ -7,6 +7,7 @@ move-folders:
 
 ignore:
   - .github
+  - .research-tools
   - test
   - assets
   - README.md

@@ -140,7 +140,7 @@ local C = {
 local CONS_NOTE = "Elixirs and food are lost on death; flasks are not. Potions share one cooldown."
 
 -- Raid info per class
-local RAID_INTRO = "Raids open 9 Dec 2026: Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40). Loot is hidden until then, and item stats stay hidden until an item drops on your realm."
+local RAID_INTRO = "Raids opened 9 Dec 2026: Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40)."
 -- Tier 1 sets: the six raid pieces of each (item level 65). Which boss drops which piece is learned from the first
 -- kills. The set bonuses are left to the item tooltip: Blizzard changed them in early December and may again.
 local TIER = {
@@ -906,7 +906,7 @@ local MAGE_FROSTFIRE_ENCH = En({
 local function Spec(key, name, icon, role, gear, stats, enchants, raid, note)
 	D.spec[key] = {
 		gear = Gear(gear), stats = stats, enchants = enchants or {}, consumables = C[role] or {},
-		consumableNote = CONS_NOTE, raid = raid, note = note, role = role,
+		consumableNote = CONS_NOTE, raid = (D.raidBySpec and D.raidBySpec[key]) or raid, note = note, role = role,
 	}
 	return { key = key, name = name, icon = icon, role = role }
 end
@@ -1013,7 +1013,8 @@ for _, c in ipairs(D.classes) do
 			for _, x in ipairs(D.specs) do if x.key == short then s = x end end
 			D.spec[full] = {
 				gear = D.preraid[short], stats = D.stats[short], enchants = D.enchants[short],
-				consumables = D.consumables[short], consumableNote = D.consumableNote, raid = D.raid,
+				consumables = D.consumables[short], consumableNote = D.consumableNote,
+				raid = (D.raidBySpec and D.raidBySpec[full]) or D.raid,
 				role = "caster", enchantNote = D.enchantNote,
 			}
 			c.specs[#c.specs + 1] = { key = full, name = s.name, icon = s.icon, role = "caster" }

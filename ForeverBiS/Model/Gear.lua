@@ -55,8 +55,19 @@ local function RaidGroups(spec)
 	local groups = {}
 	for _, group in ipairs(spec.gear) do
 		local items = {}
-		for _, entry in ipairs(bySlot[group.slot] or {}) do items[#items + 1] = entry end
-		for _, entry in ipairs(group.items) do items[#items + 1] = entry end
+		local raidBest = 0
+		for _, entry in ipairs(bySlot[group.slot] or {}) do
+			items[#items + 1] = entry
+			if entry.tag == "BiS" or entry.tag == "Tier" then raidBest = raidBest + 1 end
+		end
+		-- Once raid loot fills every BiS place of the slot, the pre-raid picks are shown as options
+		local demote = raidBest >= #group.inv
+		for _, entry in ipairs(group.items) do
+			if demote and (entry.tag == "BiS" or entry.tag == "Realistic") then
+				entry = setmetatable({ tag = "Alt" }, { __index = entry })
+			end
+			items[#items + 1] = entry
+		end
 		groups[#groups + 1] = { slot = group.slot, inv = group.inv, hint = group.hint, items = items }
 	end
 	return groups
