@@ -289,6 +289,20 @@ def tier_src(cls, slot):
         return f"{boss} - {BOSS_RAID.get(boss, 'Hyjal Summit')}", token
     return "Boss not known yet", token
 
+# Crafted Artisan's Tier pieces (item level 60, BoE), by the set their tooltip names
+import json as _json
+_raw = _json.load(open(R("tooltips.json"), encoding="utf-8"))
+CRAFTED = collections.defaultdict(dict)   # set name -> slot -> id
+PROF = {"Cloth": "Tailoring", "Leather": "Leatherworking", "Mail": "Leatherworking", "Plate": "Blacksmithing"}
+for k, v in _raw.items():
+    t = v.get("tooltip") or ""
+    if "Artisan" not in t or (v.get("name") or "").startswith(("Pattern", "Plans")):
+        continue
+    it = DB.get(int(k))
+    m = re.search(r">([A-Z][A-Za-z' ]+?)</a> \(0/6\)", t) or re.search(r"([A-Z][A-Za-z' ]+?) \(0/6\)", " ".join(IT.tip_lines(t)))
+    if it and m and it["slot"]:
+        CRAFTED[m.group(1).strip()][it["slot"]] = int(k)
+
 report = {}
 out_specs = {}
 for spec in SPECS:
@@ -344,6 +358,13 @@ for spec in SPECS:
             e["tag"] = "BiS" if ok else "Alt"
             given += 1 if ok else 0
             entries.append(dict(slot=slot, **e))
+        cid = CRAFTED.get(setname, {}).get(slot)
+        if cid and cid in DB:
+            cit = DB[cid]
+            prof = PROF.get(cit["type"], "Crafted")
+            entries.append(dict(slot=slot, id=cid, name=cit["name"], tag="Alt", kind="Crafted", score=0,
+                                src=f"{prof} 300 - Guardians of Hyjal reputation, BoE",
+                                note="Artisan's Tier, item level 60: wear 1, or 2 with the Rousing Seed Pod"))
         rep[slot] = (base, [(e["name"], e["score"], e["tag"]) for e in keep])
     out_specs[key] = dict(set=setname, entries=entries)
     report[key] = rep
@@ -384,7 +405,7 @@ for key in sorted(out_specs):
 L.append("}")
 L.append("")
 L.append('local INTRO = "Raids opened 9 Dec 2026: Barrow Deeps (10), Hyjal Summit (20) and Onyxia\'s Lair (40)."')
-L.append('local SECTIONS = { "Tier", "Hyjal Summit", "Barrow Deeps", "Onyxia\'s Lair" }')
+L.append('local SECTIONS = { "Tier", "Crafted", "Hyjal Summit", "Barrow Deeps", "Onyxia\'s Lair" }')
 L.append("")
 L.append("D.raidBySpec = {}")
 L.append("for key, spec in pairs(SPEC) do")
@@ -397,7 +418,8 @@ L.append("\tend")
 L.append("\tlocal sections = {}")
 L.append("\tfor _, name in ipairs(SECTIONS) do")
 L.append("\t\tif by[name] then")
-L.append("\t\t\tlocal title = name == \"Tier\" and (\"Tier 1: \" .. spec.set .. \" (raid, item level 65)\") or name")
+L.append("\t\t\tlocal title = name == \"Tier\" and (\"Tier 1: \" .. spec.set .. \" (raid, item level 65)\")")
+L.append("\t\t\t\tor name == \"Crafted\" and (\"Crafted \" .. spec.set .. \" (Artisan's Tier, item level 60)\") or name")
 L.append("\t\t\tsections[#sections + 1] = { title = title, items = by[name] }")
 L.append("\t\tend")
 L.append("\tend")
