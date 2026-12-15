@@ -4,7 +4,7 @@ Best in slot gear and talent builds for every class and spec in WoW Forever. Typ
 
 ## Gear
 
-**Pre-raid and Tier 1** - Switch between the pre-raid list and the Tier 1 raids. The Tier 1 list has the tier set and the best drops from Barrow Deeps, Hyjal Summit and Onyxia's Lair for every spec, with the boss that drops each one.
+**Pre-raid and Tier 1** - Switch between the pre-raid list and the Tier 1 raids. The Tier 1 list has the tier set and the best drops from Barrow Deeps, Hyjal Summit and Onyxia's Lair for every spec, with the boss that drops each one. Where Wowhead, ConquestCapped or Icy Veins have published a raid list for a spec, the BiS picks follow it.
 
 **BiS, realistic and options** - Every slot shows the best item, a realistic pick and good alternatives.
 

@@ -61,7 +61,21 @@ WOWHEAD_NOTABLE = {
  "The Wild King": "Sorlandris, Branch of a Thousand Shapes|Darkened Apotheosis Signet",
 }
 CLASSICWOWFOREVER = {"Bandalar": "Drape of the Black Thorn|Wildkeeper's Cord|Votive Ring"}
-SOURCES = {"mobalytics": MOBALYTICS, "coachcarry": COACHCARRY, "fullboosts": FULLBOOSTS,
+# Bosses named by method.gg's Phase 1 loot page (14 Dec) and ConquestCapped's Hyjal loot page (12 Dec)
+METHOD_CC = {
+ "Time-Lost Battalion": "Astral Veil|Astraea's Promise",
+ "Kathris the Haunted": "Shackles of Lost Sisters",
+ "Elder Minderel": "Blackthorne Boots|Bearclaw Bracers",
+ "Anara Chillwind": "Shoulders of the First Priestess|Oath of Elune",
+ "Council of Thorns": "Chaps of Faded Reverie|Starsong Circlet",
+ "Nythus the Dreambound": "Dream Prison Shackles",
+ "Ancient of Decay": "Bulwark of Lost Seasons|Cord of Ancient Burden",
+ "Sylvestris Dusksong": "Skywarden Pendant|Great-Horn Gauntlets",
+ "Tracker Stillwind": "Spaulders of the King's Hunt",
+ "Well of Sorrow": "Sorrow's Reflection|Purified Loop|Manaflow Bracers|Moonmist Mask|Stillwater Striders|Leggings of Overwhelming Power",
+ "Amethrax": "Vambraces of Echoing Stone",
+}
+SOURCES = {"mobalytics": MOBALYTICS, "method_cc": METHOD_CC, "coachcarry": COACHCARRY, "fullboosts": FULLBOOSTS,
            "wowhead": WOWHEAD_NOTABLE, "classicwowforever": CLASSICWOWFOREVER}
 RAID_OF = {}
 for b in ["Bandalar","Time-Lost Battalion","Old Gloomlurker","Kathris the Haunted","Elder Minderel","Council of Thorns",

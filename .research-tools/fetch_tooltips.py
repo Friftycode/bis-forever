@@ -13,6 +13,19 @@ for x in json.load(open(os.path.join(root, ".research", "raid-items.json"), enco
     ids.add(x["id"])
 lgs = open(sys.argv[2], encoding="utf-8").read()
 ids |= {int(x) for x in re.findall(r"\{\s*(\d{5,6}),\s*\"", lgs)}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guide_bis import GUIDE
+raid = {x["id"] for x in json.load(open(os.path.join(root, ".research", "raid-items.json"), encoding="utf-8"))}
+raid |= {i for g in GUIDE.values() for i in g}
+raid |= {int(x) for x in re.findall(r"\{\s*(\d{5,6}),\s*\"(?:[^\"\\]|\\.)*\",\s*\"(?:Hyjal Summit|Barrow Deeps|Onyxia's Lair)", lgs)}
+extra = os.path.join(root, ".research", "extra-ids.txt")
+if os.path.exists(extra):
+    raid |= {int(x) for x in re.findall(r"\d{4,6}", open(extra).read())}
+ids |= raid
+# --refresh: raid item stats changed (14 Dec loot buff), so fetch them again
+if "--refresh" in sys.argv:
+    for i in raid:
+        cache.pop(str(i), None)
 
 todo = sorted(i for i in ids if str(i) not in cache)
 print("ids", len(ids), "todo", len(todo))

@@ -1,6 +1,7 @@
 import json, re, sys, os, collections
 import items as IT
 import boss_sources as BS
+from guide_bis import GUIDE
 
 ROOT = sys.argv[1]
 LGS = sys.argv[2]
@@ -24,7 +25,8 @@ for b in ["Del'lynar Songwood", "Ravus and Darlissa", "Sonya Darkhallow"]:
 BOSS_ALIAS = {"Bandalar, Summit Guardian": "Bandalar", "Kathris": "Kathris the Haunted", "Barrow Deeps trash": None,
               "Vaelorian": "Time-Lost Battalion", "Basaltus": "Time-Lost Battalion", "Astraea": "Time-Lost Battalion",
               "Time-Lost Battalion Controller": "Time-Lost Battalion", "Stormwraith": "Sylvestris Dusksong",
-              "Arrax": "Khalith the Dreadspinner"}
+              "Arrax": "Khalith the Dreadspinner", "Lady Starsong": "Council of Thorns",
+              "Mave Whisperwind": "Council of Thorns", "Valdrus Blackthorne": "Council of Thorns"}
 
 NAME_TO_ID = {}
 for i, it in DB.items():
@@ -256,12 +258,16 @@ def baseline(spec, group):
     return vals[0]
 
 # ---------------------------------------------------------------- candidates
+# Head of Onyxia quest rewards; 13000 has no Forever source
+QUEST_REWARD = {18403, 18404, 18406}
+EXCLUDE = {13000}
 SKIP_TYPES = {"Junk", "Quest", "Container", "Reagent"}
 RAID_IDS = {}
-pool = set(TS) | set(LGS_SRC) | {i for i, it in DB.items() if it["boss"] in BOSS_RAID or it["boss"] == "Onyxia"}
+pool = set(TS) | set(LGS_SRC) | {i for k in GUIDE.values() for i in k} | \
+       {i for i, it in DB.items() if BOSS_ALIAS.get(it["boss"], it["boss"]) in BOSS_RAID or it["boss"] == "Onyxia"}
 for iid in pool:
     it = DB.get(iid)
-    if not it or not it["slot"] or it["name"].startswith("Corrupted "):
+    if not it or not it["slot"] or it["name"].startswith("Corrupted ") or iid in EXCLUDE:
         continue
     if it["quality"] is not None and it["quality"] < 3:
         continue
@@ -273,6 +279,8 @@ CLASSIC_ONLY = {int(i) for i in re.findall(r'\{\s*(\d{5,6}),\s*"(?:[^"\\]|\\.)*"
 
 def src_text(iid):
     raid, boss = RAID_IDS[iid]
+    if iid in QUEST_REWARD:
+        return "Head of Onyxia quest - Onyxia's Lair"
     if raid == "Onyxia's Lair":
         boss = "Onyxia"
     if boss and boss != "trash":
@@ -309,6 +317,7 @@ for spec in SPECS:
     key, cls = spec["key"], spec["class"]
     groups = {g["slot"]: g for g in spec["gear"]}
     cands = collections.defaultdict(list)
+    guide = GUIDE.get(key, {})
     setkey = TIER_KEY_OF_SPEC.get(key)
     setname, pieces = TIER_SETS.get(setkey, (None, []))
     for slot, iid in pieces:
@@ -317,7 +326,7 @@ for spec in SPECS:
             continue
         src, token = tier_src(cls, slot)
         cands[slot].append(dict(id=iid, name=it["name"], src=src, note="Token: " + token, kind="tier",
-                                score=score(spec, it, slot, tier=True)))
+                                score=score(spec, it, slot, tier=True), guide=len(guide.get(iid, []))))
     for iid, (raid, boss) in RAID_IDS.items():
         it = DB[iid]
         if it["classes"] and cls not in it["classes"]:
@@ -326,35 +335,42 @@ for spec in SPECS:
         if not slot or slot not in groups:
             continue
         sc = score(spec, it, slot)
-        if sc <= 0:
+        if sc <= 0 and iid not in guide:
             continue
         note = []
         if it["slot"] == "Two-Hand":
             note.append("2H")
         if it["chance"]:
             note.append(f"{it['chance']:.0f}% drop")
+        elif iid in QUEST_REWARD:
+            note.append("Quest reward")
         elif iid in CLASSIC_ONLY and not it["boss"]:
             note.append("Classic Onyxia loot, not seen in Forever yet")
         cands[slot].append(dict(id=iid, name=it["name"], src=src_text(iid), note=", ".join(note) or None,
-                                kind=raid, score=sc))
+                                kind=raid, score=sc, guide=len(guide.get(iid, []))))
     entries = []
     rep = {}
     for slot in [g["slot"] for g in spec["gear"]]:
-        lst = sorted(cands.get(slot, []), key=lambda e: -e["score"])
+        lst = sorted(cands.get(slot, []), key=lambda e: (-e["guide"], -e["score"]))
+        guided = any(e["guide"] for e in lst)
         if not lst:
             continue
         base = baseline(spec, groups[slot])
         multi = slot in ("Rings", "Trinkets")
         nbis = 2 if multi else 1
         floor = 0.6 * base if base > 0 else 10
-        lst = [e for e in lst if e["score"] >= floor or e["kind"] == "tier"]
+        lst = [e for e in lst if e["score"] >= floor or e["kind"] == "tier" or e["guide"]]
         keep = lst[: (4 if multi else 3)]
+        keep += [e for e in lst if e["guide"] and e not in keep]
         keep += [e for e in lst if e["kind"] == "tier" and e not in keep]
         given = 0
         for e in keep:
             # A slot whose pre-raid list has no readable value (procs, use effects) never gets a raid BiS by guess
             unseen = "not seen in Forever" in (e.get("note") or "")
-            ok = given < nbis and base > 0 and e["score"] > base and not unseen
+            if guided:
+                ok = given < nbis and e["guide"] > 0
+            else:
+                ok = given < nbis and base > 0 and e["score"] > base and not unseen
             e["tag"] = "BiS" if ok else "Alt"
             given += 1 if ok else 0
             entries.append(dict(slot=slot, **e))
@@ -379,9 +395,10 @@ for key, d in out_specs.items():
         used[e["id"]] = (e["name"], e["src"])
 
 L = []
-L.append("-- Generated by .research-tools/build_raid.py on 10 Dec 2026. Do not edit by hand: rerun the script.")
+L.append("-- Generated by .research-tools/build_raid.py on 15 Dec 2026. Do not edit by hand: rerun the script.")
 L.append("-- Stats: Wowhead Forever item tooltips. Bosses: Wowhead's \"Dropped by\", Mobalytics, CoachCarry, FullBoosts,")
-L.append("-- classicwowforever, Leather Gear Solid's loot list. Tier tokens: Method, Wowhead, Mobalytics, FullBoosts.")
+L.append("-- classicwowforever, Method, ConquestCapped, Leather Gear Solid's loot list. Tier tokens: Method, Wowhead,")
+L.append("-- Mobalytics, FullBoosts. BiS picks: Wowhead, ConquestCapped and Icy Veins guides where they exist (guide_bis.py).")
 L.append("local _, ns = ...")
 L.append("local D = ns.Data")
 L.append("")
