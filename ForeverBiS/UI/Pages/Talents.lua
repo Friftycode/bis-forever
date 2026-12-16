@@ -162,6 +162,8 @@ local function UpdateOrder(block, build, player)
 		local color = (step == nextStep and COLOR.bis) or (player and nextStep and step < nextStep and COLOR.real) or COLOR.text
 		block.lines[step]:SetText(level .. "  " .. U.Icon(node.icon, 14) .. " " .. U.Color(color, node.name .. " " .. seen[id] .. "/" .. node.max))
 	end
+	-- a build cut short by a talent rank change must not keep the previous build's last lines
+	for step = #build.order + 1, #block.lines do block.lines[step]:SetText("") end
 end
 
 local function SelectUrl(row)
